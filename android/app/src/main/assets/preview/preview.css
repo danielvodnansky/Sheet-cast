@@ -1,0 +1,10 @@
+html, body { margin: 0; background: #101418; color: #f4f1ea; font-family: sans-serif; }
+body.theme-paper { background: #f6f0e4; color: #1b1b1b; }
+#karaoke { padding: 8px 12px; font-size: 20px; min-height: 48px; }
+#karaoke .syl { opacity: 0.45; margin-right: 0.3em; }
+#karaoke .syl.current { opacity: 1; font-weight: 700; }
+#paper { padding: 0 8px 24px; }
+#paper svg { width: 100%; height: auto; }
+.abcjs-note_selected { fill: #ffd166; stroke: #ffd166; }
+body.theme-paper .abcjs-note_selected { fill: #9b2226; stroke: #9b2226; }
+#status { display: none; }

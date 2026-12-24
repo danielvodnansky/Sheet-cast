@@ -1,0 +1,26 @@
+X:1
+T:Jingle Bells
+T:Rolničky
+C:James Lord Pierpont
+M:4/4
+L:1/8
+Q:1/4=120
+K:G
+%%score 1
+%%lyric-lang en
+%%lyric-lang cs
+V:1
+B2 B2 B4 | B2 B2 B4 | B2 d2 G3 A | B8 |
+c2 c2 c3 c | c2 B2 B2 B B | B2 A2 A2 B2 | A4 d4 |
+B2 B2 B4 | B2 B2 B4 | B2 d2 G3 A | B8 |
+c2 c2 c3 c | c2 B2 B2 B2 | d2 d2 c2 A2 | G8 |
+%%lyric-lang en
+w: Jin- gle bells, jin- gle bells, jin- gle all the way
+w: oh what fun it is to ride in a one- horse o- pen sleigh
+w: jin- gle bells, jin- gle bells, jin- gle all the way
+w: oh what fun it is to ride in a one- horse o- pen sleigh
+%%lyric-lang cs
+w: Rol- ni- čky, rol- ni- čky, co to zvo- ní v nich
+w: mlá- dí, mlá- dí, zpí- vá v rol- ni- čkách
+w: rol- ni- čky, rol- ni- čky, co to zvo- ní v nich
+w: vá- noč- ní čas při- šel k nám zas

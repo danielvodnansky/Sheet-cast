@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ABC Cast Score</string>
+    <string name="cast_app_id">YOUR_CAST_APP_ID</string>
+    <string name="cast_namespace">urn:x-cast:com.abccast.score</string>
+    <string name="library">Knihovna</string>
+    <string name="saved_songs">Uložené písně</string>
+    <string name="vanoce">Vánoce</string>
+    <string name="sample">Ukázka</string>
+    <string name="import_score">Import</string>
+    <string name="paste_abc">Vložit ABC</string>
+    <string name="play">Přehrát</string>
+    <string name="pause">Pauza</string>
+    <string name="stop">Stop</string>
+    <string name="loop">Smyčka</string>
+    <string name="settings">Nastavení</string>
+    <string name="rename">Přejmenovat</string>
+    <string name="delete">Smazat</string>
+    <string name="clarinet">Klarinet B</string>
+    <string name="sounding_key">Znějící tónina</string>
+    <string name="written_key">Zapsaná tónina</string>
+    <string name="lyrics">Text</string>
+    <string name="audio_phone">Telefon</string>
+    <string name="audio_tv">TV / Chromecast</string>
+    <string name="theme_dark">Tmavý</string>
+    <string name="theme_paper">Papír</string>
+    <string name="tempo">Tempo</string>
+    <string name="count_in">Odpočet</string>
+    <string name="save">Uložit</string>
+    <string name="cancel">Zrušit</string>
+    <string name="title_label">Název</string>
+    <string name="abc_hint">Sem vložte ABC notaci</string>
+    <string name="pick_abc">Vybrat soubor .abc</string>
+    <string name="audio_output">Výstup zvuku</string>
+    <string name="tv_theme">Motiv TV</string>
+    <string name="bar_back">−1 takt</string>
+    <string name="bar_forward">+1 takt</string>
+    <string name="empty_saved">Zatím žádné uložené písně</string>
+    <string name="invalid_abc">ABC se nepodařilo načíst</string>
+</resources>

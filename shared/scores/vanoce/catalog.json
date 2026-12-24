@@ -1,0 +1,758 @@
+{
+  "lists": [
+    {
+      "id": "vanoce",
+      "title": "Vánoce",
+      "songs": [
+        {
+          "id": "silent-night",
+          "title": "Silent Night",
+          "titles": {
+            "en": "Silent Night",
+            "cs": "Tichá noc",
+            "de": "Stille Nacht"
+          },
+          "file": "silent-night.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en",
+            "cs",
+            "de"
+          ],
+          "soundingKey": "C",
+          "bpm": 80,
+          "list": "vanoce"
+        },
+        {
+          "id": "ticha-noc",
+          "title": "Tichá noc",
+          "titles": {
+            "cs": "Tichá noc",
+            "en": "Silent Night",
+            "de": "Stille Nacht"
+          },
+          "file": "silent-night.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "en",
+            "cs",
+            "de"
+          ],
+          "soundingKey": "C",
+          "bpm": 80,
+          "list": "vanoce"
+        },
+        {
+          "id": "jingle-bells",
+          "title": "Jingle Bells",
+          "titles": {
+            "en": "Jingle Bells",
+            "cs": "Rolničky"
+          },
+          "file": "jingle-bells.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en",
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 120,
+          "list": "vanoce"
+        },
+        {
+          "id": "deck-the-halls",
+          "title": "Deck the Halls",
+          "titles": {
+            "en": "Deck the Halls"
+          },
+          "file": "deck-the-halls.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "F",
+          "bpm": 112,
+          "list": "vanoce"
+        },
+        {
+          "id": "we-wish-you",
+          "title": "We Wish You a Merry Christmas",
+          "titles": {
+            "en": "We Wish You a Merry Christmas"
+          },
+          "file": "we-wish-you.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "G",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "adeste-fideles",
+          "title": "O Come, All Ye Faithful",
+          "titles": {
+            "en": "O Come, All Ye Faithful",
+            "la": "Adeste Fideles",
+            "cs": "Purpura"
+          },
+          "file": "adeste-fideles.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en",
+            "la",
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "joy-to-the-world",
+          "title": "Joy to the World",
+          "titles": {
+            "en": "Joy to the World"
+          },
+          "file": "joy-to-the-world.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "D",
+          "bpm": 96,
+          "list": "vanoce"
+        },
+        {
+          "id": "hark-the-herald",
+          "title": "Hark! The Herald Angels Sing",
+          "titles": {
+            "en": "Hark! The Herald Angels Sing"
+          },
+          "file": "hark-the-herald.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "F",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "o-little-town",
+          "title": "O Little Town of Bethlehem",
+          "titles": {
+            "en": "O Little Town of Bethlehem"
+          },
+          "file": "o-little-town.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "F",
+          "bpm": 92,
+          "list": "vanoce"
+        },
+        {
+          "id": "the-first-noel",
+          "title": "The First Noel",
+          "titles": {
+            "en": "The First Noel"
+          },
+          "file": "the-first-noel.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "D",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "away-in-a-manger",
+          "title": "Away in a Manger",
+          "titles": {
+            "en": "Away in a Manger"
+          },
+          "file": "away-in-a-manger.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "F",
+          "bpm": 96,
+          "list": "vanoce"
+        },
+        {
+          "id": "angels-we-have-heard",
+          "title": "Angels We Have Heard on High",
+          "titles": {
+            "en": "Angels We Have Heard on High",
+            "la": "Gloria"
+          },
+          "file": "angels-we-have-heard.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en",
+            "la"
+          ],
+          "soundingKey": "F",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "what-child-is-this",
+          "title": "What Child Is This",
+          "titles": {
+            "en": "What Child Is This"
+          },
+          "file": "what-child-is-this.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "Emin",
+          "bpm": 92,
+          "list": "vanoce"
+        },
+        {
+          "id": "god-rest-ye",
+          "title": "God Rest Ye Merry, Gentlemen",
+          "titles": {
+            "en": "God Rest Ye Merry, Gentlemen"
+          },
+          "file": "god-rest-ye.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "Emin",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "it-came-upon",
+          "title": "It Came Upon the Midnight Clear",
+          "titles": {
+            "en": "It Came Upon the Midnight Clear"
+          },
+          "file": "it-came-upon.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "G",
+          "bpm": 96,
+          "list": "vanoce"
+        },
+        {
+          "id": "we-three-kings",
+          "title": "We Three Kings",
+          "titles": {
+            "en": "We Three Kings"
+          },
+          "file": "we-three-kings.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "Emin",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "o-christmas-tree",
+          "title": "O Christmas Tree",
+          "titles": {
+            "en": "O Christmas Tree",
+            "de": "O Tannenbaum",
+            "cs": "Ó, jedličko"
+          },
+          "file": "o-christmas-tree.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en",
+            "de",
+            "cs"
+          ],
+          "soundingKey": "F",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "twelve-days",
+          "title": "The Twelve Days of Christmas",
+          "titles": {
+            "en": "The Twelve Days of Christmas"
+          },
+          "file": "twelve-days.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "F",
+          "bpm": 112,
+          "list": "vanoce"
+        },
+        {
+          "id": "good-king-wenceslas",
+          "title": "Good King Wenceslas",
+          "titles": {
+            "en": "Good King Wenceslas",
+            "cs": "Svatý Václave"
+          },
+          "file": "good-king-wenceslas.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en",
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 104,
+          "list": "vanoce"
+        },
+        {
+          "id": "o-holy-night",
+          "title": "O Holy Night",
+          "titles": {
+            "en": "O Holy Night",
+            "fr": "Cantique de Noël"
+          },
+          "file": "o-holy-night.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en",
+            "fr"
+          ],
+          "soundingKey": "C",
+          "bpm": 72,
+          "list": "vanoce"
+        },
+        {
+          "id": "holly-and-ivy",
+          "title": "The Holly and the Ivy",
+          "titles": {
+            "en": "The Holly and the Ivy"
+          },
+          "file": "holly-and-ivy.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "G",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "ding-dong-merrily",
+          "title": "Ding Dong Merrily on High",
+          "titles": {
+            "en": "Ding Dong Merrily on High"
+          },
+          "file": "ding-dong-merrily.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "G",
+          "bpm": 116,
+          "list": "vanoce"
+        },
+        {
+          "id": "once-in-royal",
+          "title": "Once in Royal David's City",
+          "titles": {
+            "en": "Once in Royal David's City"
+          },
+          "file": "once-in-royal.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "F",
+          "bpm": 92,
+          "list": "vanoce"
+        },
+        {
+          "id": "go-tell-it",
+          "title": "Go, Tell It on the Mountain",
+          "titles": {
+            "en": "Go, Tell It on the Mountain"
+          },
+          "file": "go-tell-it.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "G",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "up-on-the-housetop",
+          "title": "Up on the Housetop",
+          "titles": {
+            "en": "Up on the Housetop"
+          },
+          "file": "up-on-the-housetop.abc",
+          "defaultLyricLang": "en",
+          "lyricLangs": [
+            "en"
+          ],
+          "soundingKey": "G",
+          "bpm": 116,
+          "list": "vanoce"
+        },
+        {
+          "id": "narodil-se-kristus-pan",
+          "title": "Narodil se Kristus Pán",
+          "titles": {
+            "cs": "Narodil se Kristus Pán"
+          },
+          "file": "narodil-se-kristus-pan.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "nesem-vam-noviny",
+          "title": "Nesem vám noviny",
+          "titles": {
+            "cs": "Nesem vám noviny"
+          },
+          "file": "nesem-vam-noviny.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "pujdem-spolu-do-betlema",
+          "title": "Půjdem spolu do Betléma",
+          "titles": {
+            "cs": "Půjdem spolu do Betléma"
+          },
+          "file": "pujdem-spolu-do-betlema.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "F",
+          "bpm": 112,
+          "list": "vanoce"
+        },
+        {
+          "id": "stedry-vecer-nastal",
+          "title": "Štědrý večer nastal",
+          "titles": {
+            "cs": "Štědrý večer nastal"
+          },
+          "file": "stedry-vecer-nastal.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 96,
+          "list": "vanoce"
+        },
+        {
+          "id": "vesele-vanocni-hody",
+          "title": "Veselé vánoční hody",
+          "titles": {
+            "cs": "Veselé vánoční hody"
+          },
+          "file": "vesele-vanocni-hody.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "C",
+          "bpm": 112,
+          "list": "vanoce"
+        },
+        {
+          "id": "jak-jsi-krasne-nevinatko",
+          "title": "Jak jsi krásné, neviňátko",
+          "titles": {
+            "cs": "Jak jsi krásné, neviňátko"
+          },
+          "file": "jak-jsi-krasne-nevinatko.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "F",
+          "bpm": 88,
+          "list": "vanoce"
+        },
+        {
+          "id": "chtic-aby-spal",
+          "title": "Chtíc, aby spal",
+          "titles": {
+            "cs": "Chtíc, aby spal"
+          },
+          "file": "chtic-aby-spal.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 80,
+          "list": "vanoce"
+        },
+        {
+          "id": "slyste-slyste-pastuskove",
+          "title": "Slyšte, slyšte, pastuškové",
+          "titles": {
+            "cs": "Slyšte, slyšte, pastuškové"
+          },
+          "file": "slyste-slyste-pastuskove.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "D",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "dej-buh-stesti",
+          "title": "Dej Bůh štěstí",
+          "titles": {
+            "cs": "Dej Bůh štěstí"
+          },
+          "file": "dej-buh-stesti.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "pasli-ovce-valasi",
+          "title": "Pásli ovce Valaši",
+          "titles": {
+            "cs": "Pásli ovce Valaši"
+          },
+          "file": "pasli-ovce-valasi.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 116,
+          "list": "vanoce"
+        },
+        {
+          "id": "purpura",
+          "title": "Purpura",
+          "titles": {
+            "cs": "Purpura",
+            "en": "O Come, All Ye Faithful",
+            "la": "Adeste Fideles"
+          },
+          "file": "adeste-fideles.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "en",
+            "la",
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "den-preslavny",
+          "title": "Den přeslavný jest k nám přišel",
+          "titles": {
+            "cs": "Den přeslavný jest k nám přišel"
+          },
+          "file": "den-preslavny.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "F",
+          "bpm": 96,
+          "list": "vanoce"
+        },
+        {
+          "id": "co-to-znamena",
+          "title": "Co to znamená",
+          "titles": {
+            "cs": "Co to znamená"
+          },
+          "file": "co-to-znamena.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "C",
+          "bpm": 108,
+          "list": "vanoce"
+        },
+        {
+          "id": "byla-cesta",
+          "title": "Byla cesta, byla ušlapaná",
+          "titles": {
+            "cs": "Byla cesta, byla ušlapaná"
+          },
+          "file": "byla-cesta.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 112,
+          "list": "vanoce"
+        },
+        {
+          "id": "sem-sem-pastyrove",
+          "title": "Sem, sem, pastýřové",
+          "titles": {
+            "cs": "Sem, sem, pastýřové"
+          },
+          "file": "sem-sem-pastyrove.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "F",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "vzhuru-bratri-mili",
+          "title": "Vzhůru, bratři milí",
+          "titles": {
+            "cs": "Vzhůru, bratři milí"
+          },
+          "file": "vzhuru-bratri-mili.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "D",
+          "bpm": 112,
+          "list": "vanoce"
+        },
+        {
+          "id": "zvestujem-vam-radost",
+          "title": "Zvěstujem vám radost",
+          "titles": {
+            "cs": "Zvěstujem vám radost"
+          },
+          "file": "zvestujem-vam-radost.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "my-tri-kralove",
+          "title": "My tři králové",
+          "titles": {
+            "cs": "My tři králové"
+          },
+          "file": "my-tri-kralove.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "Emin",
+          "bpm": 100,
+          "list": "vanoce"
+        },
+        {
+          "id": "pochvalen-bud",
+          "title": "Pochválen buď Ježíš Kristus",
+          "titles": {
+            "cs": "Pochválen buď Ježíš Kristus"
+          },
+          "file": "pochvalen-bud.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 96,
+          "list": "vanoce"
+        },
+        {
+          "id": "v-jeslich-dite-spinka",
+          "title": "V jeslích dítě spinká",
+          "titles": {
+            "cs": "V jeslích dítě spinká"
+          },
+          "file": "v-jeslich-dite-spinka.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "F",
+          "bpm": 84,
+          "list": "vanoce"
+        },
+        {
+          "id": "ja-bych-rad-k-betlemu",
+          "title": "Já bych rád k Betlému",
+          "titles": {
+            "cs": "Já bych rád k Betlému"
+          },
+          "file": "ja-bych-rad-k-betlemu.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "C",
+          "bpm": 112,
+          "list": "vanoce"
+        },
+        {
+          "id": "hajej-nynej",
+          "title": "Hajej, nynej, Ježíšku",
+          "titles": {
+            "cs": "Hajej, nynej, Ježíšku"
+          },
+          "file": "hajej-nynej.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "F",
+          "bpm": 76,
+          "list": "vanoce"
+        },
+        {
+          "id": "stesti-zdravi",
+          "title": "Štěstí, zdraví, pokoj svatý",
+          "titles": {
+            "cs": "Štěstí, zdraví, pokoj svatý"
+          },
+          "file": "stesti-zdravi.abc",
+          "defaultLyricLang": "cs",
+          "lyricLangs": [
+            "cs"
+          ],
+          "soundingKey": "G",
+          "bpm": 100,
+          "list": "vanoce"
+        }
+      ]
+    }
+  ]
+}

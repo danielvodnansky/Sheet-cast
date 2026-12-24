@@ -1,0 +1,25 @@
+X:1
+T:O Come, All Ye Faithful
+T:Adeste Fideles
+T:Purpura
+C:John Francis Wade
+M:4/4
+L:1/4
+Q:1/4=100
+K:G
+%%score 1
+%%lyric-lang en
+%%lyric-lang la
+%%lyric-lang cs
+V:1
+G,2 | C2 C G, C D | G,2 G, D2 | E D C D | E2 D C2 |
+C2 C2 | G2 G F E | D2 E F E | D2 C G,2 | C2 C2 |
+%%lyric-lang en
+w: O come, all ye faith- ful, joy- ful and tri- um- phant,
+w: O come ye, O come ye to Beth- le- hem
+%%lyric-lang la
+w: A- des- te fi- de- les, lae- ti tri- um- phan- tes,
+w: ve- ni- te, ve- ni- te in Beth- le- hem
+%%lyric-lang cs
+w: Pur- pu- ra, pur- pu- ra, ví- tej nám krá- li,
+w: poď- me, poď- me k Bet- lé- mu

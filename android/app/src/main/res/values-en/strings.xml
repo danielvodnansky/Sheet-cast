@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ABC Cast Score</string>
+    <string name="library">Library</string>
+    <string name="saved_songs">Saved songs</string>
+    <string name="vanoce">Vánoce</string>
+    <string name="sample">Sample</string>
+    <string name="import_score">Import</string>
+    <string name="paste_abc">Paste ABC</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="stop">Stop</string>
+    <string name="loop">Loop</string>
+    <string name="settings">Settings</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="clarinet">B clarinet</string>
+    <string name="sounding_key">Sounding key</string>
+    <string name="written_key">Written key</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="audio_phone">Phone</string>
+    <string name="audio_tv">TV / Chromecast</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_paper">Paper</string>
+    <string name="tempo">Tempo</string>
+    <string name="count_in">Count-in</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="title_label">Title</string>
+    <string name="abc_hint">Paste ABC notation here</string>
+    <string name="pick_abc">Choose a .abc file</string>
+    <string name="audio_output">Audio output</string>
+    <string name="tv_theme">TV theme</string>
+    <string name="bar_back">−1 bar</string>
+    <string name="bar_forward">+1 bar</string>
+    <string name="empty_saved">No saved songs yet</string>
+    <string name="invalid_abc">Could not read this ABC</string>
+</resources>
