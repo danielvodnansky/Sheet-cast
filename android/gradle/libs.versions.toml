@@ -11,6 +11,7 @@ datastore = "1.1.1"
 cast = "22.0.0"
 mediarouter = "1.7.0"
 appcompat = "1.7.0"
+webkit = "1.12.1"
 coroutines = "1.9.0"
 junit = "4.13.2"
 
@@ -32,6 +33,7 @@ androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-datastore = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
 androidx-mediarouter = { module = "androidx.mediarouter:mediarouter", version.ref = "mediarouter" }
 play-services-cast = { module = "com.google.android.gms:play-services-cast-framework", version.ref = "cast" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }

@@ -5,6 +5,7 @@ import android.content.Context
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
+import androidx.webkit.WebViewAssetLoader
 import org.json.JSONObject
 
 @SuppressLint("SetJavaScriptEnabled")
@@ -19,8 +20,12 @@ class ScorePreviewWebView(context: Context) : WebView(context) {
         settings.mediaPlaybackRequiresUserGesture = false
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.allowFileAccess = true
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         webChromeClient = WebChromeClient()
-        webViewClient = AssetWebViewClient()
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context))
+            .build()
+        webViewClient = AssetWebViewClient(assetLoader)
         addJavascriptInterface(
             PreviewJsBridge { event ->
                 if (event.optString("type") == "READY") {
@@ -32,7 +37,7 @@ class ScorePreviewWebView(context: Context) : WebView(context) {
             },
             "AndroidBridge",
         )
-        loadUrl("file:///android_asset/preview/preview.html")
+        loadUrl("https://appassets.androidplatform.net/assets/preview/preview.html")
     }
 
     fun markReady() {
@@ -61,6 +66,8 @@ class ScorePreviewWebView(context: Context) : WebView(context) {
     fun setLyricLang(lang: String) = js("window.AbcPreview && AbcPreview.setLyricLang(${JSONObject.quote(lang)})")
     fun setTheme(theme: String) = js("window.AbcPreview && AbcPreview.setTheme(${JSONObject.quote(theme)})")
     fun setClarinet(on: Boolean) = js("window.AbcPreview && AbcPreview.setClarinet($on)")
+    fun setTranspose(semitones: Int) = js("window.AbcPreview && AbcPreview.setTranspose($semitones)")
+    fun setFullscreen(on: Boolean) = js("window.AbcPreview && AbcPreview.setFullscreen($on)")
     fun nudgeBars(bars: Int) = js("window.AbcPreview && AbcPreview.nudgeBars($bars)")
     fun reset() = js("window.AbcPreview && AbcPreview.reset()")
 }

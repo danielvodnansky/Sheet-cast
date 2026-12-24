@@ -38,8 +38,13 @@ h1 {
 }
 #paper {
   height: calc(100% - 220px);
-  overflow: auto;
+  overflow: auto !important;
   padding: 0 28px 40px;
 }
+#paper .score-inner { width: 100%; overflow: visible !important; height: auto !important; }
 #paper svg { width: 100%; height: auto; }
-.abcjs-note_selected { filter: drop-shadow(0 0 6px currentColor); }
+.abcjs-note_selected,
+.abcjs-note_selected path,
+.abcjs-note_selected text { fill: #ffd166 !important; stroke: #ffd166 !important; filter: drop-shadow(0 0 6px currentColor); }
+body.theme-paper .abcjs-note_selected,
+body.theme-paper .abcjs-note_selected path { fill: #9b2226 !important; stroke: #9b2226 !important; }

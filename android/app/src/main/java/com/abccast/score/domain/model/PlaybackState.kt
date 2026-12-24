@@ -12,6 +12,7 @@ data class PlaybackState(
     val lyricLang: String = "cs",
     val lyricLangs: List<String> = emptyList(),
     val clarinet: Boolean = false,
+    val transpose: Int = 0,
     val soundingKey: String = "",
     val writtenKey: String = "",
 )

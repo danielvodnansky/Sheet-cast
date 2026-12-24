@@ -80,6 +80,7 @@ class PlayerViewModel(
                 writtenKey = written,
                 tempoPercent = prefs.tempoPercent,
                 loop = prefs.loop,
+                transpose = 0,
             )
             loadIntoEngines(found)
         }
@@ -92,6 +93,7 @@ class PlayerViewModel(
             .put("lyricLang", play.lyricLang)
             .put("clarinet", play.clarinet)
             .put("alreadyWritten", found.alreadyWrittenForClarinet)
+            .put("transpose", play.transpose)
             .put("tempoPercent", play.tempoPercent)
             .put("loop", play.loop)
             .put("theme", theme)
@@ -106,6 +108,7 @@ class PlayerViewModel(
                     .put("lyricLang", play.lyricLang)
                     .put("clarinet", play.clarinet)
                     .put("alreadyWritten", found.alreadyWrittenForClarinet)
+                    .put("transpose", play.transpose)
                     .put("tempoPercent", play.tempoPercent)
                     .put("loop", play.loop)
                     .put("theme", theme),
@@ -121,10 +124,11 @@ class PlayerViewModel(
 
     fun play() {
         playback.setStatus(PlaybackStatus.COUNT_IN)
-        if (usePhoneAudio()) preview?.play()
         if (cast.connected.value && settings.value.audioOutput == AudioOutput.TV) {
             preview?.pause()
             cast.send(CastCommands.PLAY)
+        } else {
+            preview?.play()
         }
     }
 
@@ -181,6 +185,17 @@ class PlayerViewModel(
         if (cast.connected.value) cast.send(CastCommands.SET_LYRIC_LANG, JSONObject().put("lyricLang", lang))
     }
 
+    fun setTranspose(semitones: Int) {
+        val clamped = semitones.coerceIn(-6, 6)
+        playback.setTranspose(clamped)
+        preview?.setTranspose(clamped)
+        if (cast.connected.value) cast.send(CastCommands.SET_TRANSPOSE, JSONObject().put("transpose", clamped))
+    }
+
+    fun setFullscreen(on: Boolean) {
+        preview?.setFullscreen(on)
+    }
+
     fun setClarinet(enabled: Boolean) {
         val current = score.value ?: return
         val sounding = ClarinetTransposer.soundingKeyForDisplay(current.soundingKey, current.alreadyWrittenForClarinet)
@@ -207,9 +222,6 @@ class PlayerViewModel(
         preview?.reset()
         if (cast.connected.value) cast.send(CastCommands.RESET)
     }
-
-    private fun usePhoneAudio(): Boolean =
-        settings.value.audioOutput == AudioOutput.PHONE || !cast.connected.value
 
     private fun handlePreview(event: JSONObject) {
         when (event.optString("type")) {

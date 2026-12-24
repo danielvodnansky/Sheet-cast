@@ -10,6 +10,8 @@ Czech is the default UI language. English is used when the device language is En
 - A Google Cast developer account if you want TV playback
 - GitHub Pages for the receiver
 
+Phone playback is free and works without Chromecast. Casting the score to a TV needs a Custom Receiver. Google charges a one-time $5 fee to register a Cast developer account; after that the App ID itself is free. The Default Media Receiver is free but cannot show this score UI, so it is not a substitute.
+
 ## 1. Deploy the Cast receiver
 
 The receiver is the static site in `cast-receiver/`.
@@ -69,8 +71,10 @@ Or open the `android/` folder in Android Studio and run the `app` configuration.
 - Rename or delete saved songs.
 - Choose lyric language when a score has more than one, for example Silent Night / Tichá noc / Stille Nacht.
 - Toggle B clarinet to show written pitch (+2 semitones) and keep the backing track at sounding pitch.
-- Set tempo from 50% to 150%.
-- Play on the phone, or connect with the Cast button and send audio to the TV.
+- Set speed from 50% to 150% and transpose by −6 to +6 semitones.
+- Play on the phone without Chromecast. Current notes light up while the backing track plays.
+- Use the full-screen button to follow the current staff and lyrics.
+- Connect with the Cast button only when you want the TV.
 - Transport: Play/Pause, Stop, seek bar, −1/+1 bar, Loop, and a one-bar metronome count-in.
 
 ## Library

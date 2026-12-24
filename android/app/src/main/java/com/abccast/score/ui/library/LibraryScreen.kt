@@ -63,6 +63,11 @@ fun LibraryScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState()),
         ) {
+            Text(
+                stringResource(R.string.library_hint),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             SectionTitle(stringResource(R.string.sample))
             ScoreListItem(state.sample, onOpen = { onOpen(state.sample) })
 

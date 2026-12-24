@@ -29,6 +29,8 @@
     setLyricLang: function (lang) { player.setLyricLang(lang); },
     setTheme: function (theme) { player.setTheme(theme); },
     setClarinet: function (on) { player.setClarinet(on); },
+    setTranspose: function (semitones) { player.setTranspose(semitones); },
+    setFullscreen: function (on) { player.setFullscreen(on); },
     nudgeBars: function (bars) { player.nudgeBars(bars); },
     reset: function () { player.reset(); },
   };

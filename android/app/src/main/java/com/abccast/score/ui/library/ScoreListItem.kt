@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,9 @@ fun ScoreListItem(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(score.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        IconButton(onClick = onOpen) {
+            Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.open_player))
+        }
         if (score.source == ScoreSource.IMPORTED || score.source == ScoreSource.PASTED) {
             if (onRename != null) {
                 IconButton(onClick = onRename) {

@@ -41,6 +41,8 @@
       player.load(data.abc || "", {
         lyricLang: data.lyricLang,
         clarinet: !!data.clarinet,
+        alreadyWritten: !!data.alreadyWritten,
+        transpose: data.transpose || 0,
         tempoPercent: data.tempoPercent || 100,
         loop: !!data.loop,
         theme: data.theme || "dark",
@@ -63,6 +65,8 @@
       player.setTheme(data.theme);
     } else if (cmd === "SET_CLARINET") {
       player.setClarinet(!!data.clarinet);
+    } else if (cmd === "SET_TRANSPOSE") {
+      player.setTranspose(data.transpose || 0);
     } else if (cmd === "NUDGE_BAR") {
       player.nudgeBars(data.bars || 0);
     } else if (cmd === "STOP") {

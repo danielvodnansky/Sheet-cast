@@ -20,6 +20,7 @@ class PlaybackController {
         writtenKey: String,
         tempoPercent: Int,
         loop: Boolean,
+        transpose: Int = 0,
     ) {
         _state.value = PlaybackState(
             status = PlaybackStatus.IDLE,
@@ -28,6 +29,7 @@ class PlaybackController {
             lyricLang = lyricLang,
             lyricLangs = lyricLangs,
             clarinet = clarinet,
+            transpose = transpose,
             soundingKey = soundingKey,
             writtenKey = writtenKey,
             tempoPercent = tempoPercent,
@@ -51,5 +53,9 @@ class PlaybackController {
 
     fun setClarinet(enabled: Boolean, soundingKey: String, writtenKey: String) = _state.update {
         it.copy(clarinet = enabled, soundingKey = soundingKey, writtenKey = writtenKey)
+    }
+
+    fun setTranspose(semitones: Int) = _state.update {
+        it.copy(transpose = semitones.coerceIn(-6, 6))
     }
 }
