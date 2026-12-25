@@ -1,0 +1,10 @@
+body.theme-paper {
+  background: #f6f0e4;
+  color: #1b1b1b;
+}
+body.theme-paper #paper { background: #f6f0e4; }
+body.theme-paper .abcjs-note,
+body.theme-paper .abcjs-staff,
+body.theme-paper path,
+body.theme-paper text { fill: #1b1b1b; stroke: #1b1b1b; }
+body.theme-paper .abcjs-note_selected { fill: #9b2226; stroke: #9b2226; }

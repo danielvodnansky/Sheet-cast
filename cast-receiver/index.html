@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ABC Cast Score</title>
+  <link rel="stylesheet" href="css/receiver.css" />
+  <link rel="stylesheet" href="css/theme-dark.css" />
+  <link rel="stylesheet" href="css/theme-paper.css" />
+  <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+  <script>window.ABC_ASSET_BASE = ".";</script>
+  <script src="vendor/abcjs/abcjs-basic-min.js"></script>
+  <script src="js/lyrics.js"></script>
+  <script src="js/midi-engine.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/highlight.js"></script>
+  <script src="js/autoscroll.js"></script>
+  <script src="js/score-renderer.js"></script>
+  <script src="js/playback-engine.js"></script>
+  <script src="js/player.js"></script>
+</head>
+<body class="theme-dark">
+  <header>
+    <div>
+      <div id="kicker">ABC Cast Score</div>
+      <h1 id="title">Waiting for a score</h1>
+      <div id="meta">Connect from the phone to start karaoke</div>
+    </div>
+    <div id="status">Idle</div>
+  </header>
+  <section id="karaoke" aria-live="polite"></section>
+  <main id="paper"></main>
+  <script src="js/cast-messages.js"></script>
+  <script src="js/receiver.js"></script>
+</body>
+</html>
