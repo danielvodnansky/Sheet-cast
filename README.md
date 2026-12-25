@@ -67,6 +67,7 @@ Or open the `android/` folder in Android Studio and run the `app` configuration.
 
 - Open the preinstalled **Tichá noc** sample written for B clarinet.
 - Browse **Vánoce** for traditional Czech and American Christmas carols.
+- Select **Jen MIDI aranžmá** (MIDI arrangements only) to show the 17 entries with backing voices from source MIDI files. These entries and the clarinet sample carry a **MIDI aranžmá** badge.
 - Import a `.abc` file with the system file picker, or paste ABC text.
 - Rename or delete saved songs.
 - Choose lyric language when a score has more than one, for example Silent Night / Tichá noc / Stille Nacht.
@@ -82,7 +83,7 @@ Or open the `android/` folder in Android Studio and run the `app` configuration.
 
 ABC files live in `shared/scores/`. `scripts/sync-shared-assets.sh` copies them, plus vendored abcjs, into the Android assets and the receiver.
 
-Only traditional public-domain carols are bundled. See `docs/abc-library.md`.
+See [the library guide](docs/abc-library.md) for sources, edition choices and regeneration tests.
 
 ## License
 

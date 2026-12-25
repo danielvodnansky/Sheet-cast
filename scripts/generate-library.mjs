@@ -4,6 +4,7 @@
  * into shared/scores. Lyrics are traditional texts.
  */
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -166,7 +167,7 @@ B2 B c B A | G2 E2 D2 | D2 E2 A2 | F2 G4 | G2 G2 G2 | G6 |
 add({
   id: "adeste-fideles",
   file: "adeste-fideles.abc",
-  titles: { en: "O Come, All Ye Faithful", la: "Adeste Fideles", cs: "Purpura" },
+  titles: { en: "O Come, All Ye Faithful", la: "Adeste Fideles", cs: "Pojďme všichni spolu" },
   composer: "John Francis Wade",
   meter: "4/4",
   unit: "1/4",
@@ -857,7 +858,7 @@ add({
   id: "purpura",
   file: "adeste-fideles.abc",
   aliasOf: "adeste-fideles",
-  titles: { cs: "Purpura", en: "O Come, All Ye Faithful", la: "Adeste Fideles" },
+  titles: { cs: "Pojďme všichni spolu (Adeste fideles)", en: "O Come, All Ye Faithful", la: "Adeste Fideles" },
   defaultLyricLang: "cs",
 });
 
@@ -1198,3 +1199,6 @@ w: schlaf in himm- li- scher Ruh, schlaf in himm- li- scher Ruh
 fs.writeFileSync(path.join(sampleDir, "ticha-noc-b-clarinet.abc"), sample);
 
 console.log(`Wrote ${written.size} ABC files and ${catalogSongs.length} catalog entries`);
+
+// Apply the reviewed MIDI editions last, including the catalog badges.
+execFileSync("python3", ["-B", path.join(root, "scripts/build-midi-library.py")], { stdio: "inherit" });

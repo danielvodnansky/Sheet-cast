@@ -13,8 +13,7 @@
 
   function fontForProgram(program) {
     if (program >= 32 && program <= 39) return FONTS.bass;
-    if (program >= 40 && program <= 51) return FONTS.strings;
-    if (program >= 48 && program <= 55) return FONTS.strings;
+    if (program >= 40 && program <= 55) return FONTS.strings;
     return FONTS.piano;
   }
 
@@ -116,6 +115,8 @@
 
   function schedule(rawTracks, division) {
     const merged = [];
+    const melodyTrack = rawTracks.findIndex(track => track.some(ev =>
+      ev.meta === 3 && new TextDecoder().decode(ev.bytes) === "Melody"));
     rawTracks.forEach(function (track, trackIndex) {
       let tick = 0;
       track.forEach(function (ev) {
@@ -156,6 +157,7 @@
         events.push({
           time: seconds,
           type: "note",
+          lead: ev.track === melodyTrack,
           channel: ev.channel,
           note: ev.data1,
           velocity: ev.data2,
@@ -173,6 +175,7 @@
       else if (ev.type === "off" && open[key]) {
         notes.push({
           time: open[key].time,
+          lead: open[key].lead,
           duration: Math.max(0.05, ev.time - open[key].time),
           note: open[key].note,
           velocity: open[key].velocity,
@@ -184,7 +187,8 @@
     const duration = notes.reduce(function (max, note) {
       return Math.max(max, note.time + note.duration);
     }, 1);
-    return { notes: notes, duration: duration };
+    const melody = notes.filter(note => note.lead).sort((a, b) => a.time - b.time);
+    return { notes, duration, melody };
   }
 
   function SoundFonts(baseUrl) {
@@ -214,11 +218,10 @@
   };
 
   SoundFonts.prototype.sample = function (ctx, program, midi) {
-    const self = this;
     const font = fontForProgram(program);
     const name = noteName(midi);
     const key = font + ":" + name;
-    if (this.buffers[key]) return Promise.resolve(this.buffers[key]);
+    if (this.buffers[key]) return this.buffers[key];
     const bank = root.MIDI && root.MIDI.Soundfont && root.MIDI.Soundfont[font];
     const data = bank && bank[name];
     if (!data) return Promise.resolve(null);
@@ -226,35 +229,27 @@
     const binary = atob(data.slice(comma + 1));
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    return ctx.decodeAudioData(bytes.buffer.slice(0)).then(function (buffer) {
-      self.buffers[key] = buffer;
-      return buffer;
-    }).catch(function () { return null; });
+    // Cache the in-flight decode too: a chorus may strike a key hundreds of times.
+    this.buffers[key] = ctx.decodeAudioData(bytes.buffer).catch(() => null);
+    return this.buffers[key];
   };
 
   function KaraokeMidi(soundFonts) {
     this.soundFonts = soundFonts;
     this.song = null;
     this.nodes = [];
+    this.generation = 0;
   }
 
   KaraokeMidi.prototype.loadUrl = function (url) {
-    const self = this;
     return fetch(url).then(function (response) {
       if (!response.ok) throw new Error("midi");
       return response.arrayBuffer();
-    }).then(function (buffer) {
-      self.song = parseMidi(buffer);
-      return self.song;
-    });
-  };
-
-  KaraokeMidi.prototype.loadSong = function (song) {
-    this.song = song;
-    return song;
+    }).then(parseMidi);
   };
 
   KaraokeMidi.prototype.stop = function () {
+    this.generation++;
     this.nodes.forEach(function (node) {
       try { node.stop(); } catch (e) {}
       try { node.disconnect(); } catch (e) {}
@@ -262,40 +257,60 @@
     this.nodes = [];
   };
 
-  KaraokeMidi.prototype.play = function (ctx, options) {
-    const self = this;
-    options = options || {};
+  KaraokeMidi.prototype.prepare = async function (ctx, transpose) {
     const song = this.song;
-    if (!song) return Promise.resolve();
+    await this.soundFonts.ensure();
+    await Promise.all(song.notes.map(note =>
+      this.soundFonts.sample(ctx, note.program, note.note + transpose)));
+  };
+
+  KaraokeMidi.prototype.play = async function (ctx, options = {}) {
+    const song = this.song;
+    if (!song) return;
     this.stop();
-    const startAt = ctx.currentTime + 0.05;
-    const from = options.position || 0;
+    const generation = this.generation;
     const rate = options.rate || 1;
+    const from = (options.position || 0) * rate;
     const transpose = options.transpose || 0;
-    const notes = song.notes.filter(function (note) {
-      return note.time + note.duration > from;
+    const notes = song.notes.filter(note => note.time + note.duration > from);
+    await this.soundFonts.ensure();
+    if (generation !== this.generation) return;
+    const buffers = await Promise.all(notes.map(note =>
+      this.soundFonts.sample(ctx, note.program, note.note + transpose)));
+    if (generation !== this.generation) return;
+    // Set the clock only after decoding. Otherwise the opening chord arrives
+    // late and the first few notes play on top of one another on slower phones.
+    const startAt = ctx.currentTime + 0.04;
+    // Arranged voices are mixed for this bank's relatively quiet samples.
+    // Keep headroom for stacked piano chords at the loudest cadences.
+    const master = song.melody && song.melody.length ? 2.6 : 1;
+    notes.forEach((note, i) => {
+      const buffer = buffers[i];
+      if (!buffer) return;
+      const source = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      source.buffer = buffer;
+      const when = startAt + Math.max(0, (note.time - from) / rate);
+      const offset = Math.max(0, (from - note.time) / rate);
+      const duration = note.duration / rate - offset;
+      const strings = note.program === 48;
+      const release = strings ? 0.105 : 0.14;
+      const volume = master * note.velocity / (strings ? 130 : 95);
+      // The samples decay naturally. Fade note-offs rather than cutting
+      // waveforms at arbitrary phases; taper the last chord into silence.
+      const length = Math.min(duration + release, buffer.duration - offset,
+                              (song.duration - from) / rate - (when - startAt));
+      if (length < 0.005) return;
+      gain.gain.setValueAtTime(0, when);
+      gain.gain.linearRampToValueAtTime(volume, when + Math.min(strings ? .025 : .002, length / 4));
+      gain.gain.setValueAtTime(volume, when + Math.max(length / 2, length - release));
+      gain.gain.linearRampToValueAtTime(0, when + length);
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      source.start(when, offset, length);
+      this.nodes.push(source);
     });
-    return Promise.all(notes.map(function (note) {
-      return self.soundFonts.sample(ctx, note.program, note.note + transpose);
-    })).then(function () {
-      return Promise.all(notes.map(function (note) {
-      const midi = note.note + transpose;
-      return self.soundFonts.sample(ctx, note.program, midi).then(function (buffer) {
-        if (!buffer) return;
-        const source = ctx.createBufferSource();
-        const gain = ctx.createGain();
-        source.buffer = buffer;
-        const when = startAt + Math.max(0, (note.time - from) / rate);
-        const offset = Math.max(0, from - note.time);
-        const duration = Math.max(0.05, (note.duration - offset) / rate);
-        gain.gain.value = Math.max(0.05, Math.min(0.35, note.velocity / 280));
-        source.connect(gain);
-        gain.connect(ctx.destination);
-        source.start(when, offset, duration);
-        self.nodes.push(source);
-      });
-    }));
-    });
+    return startAt;
   };
 
   root.KaraokeMidi = {

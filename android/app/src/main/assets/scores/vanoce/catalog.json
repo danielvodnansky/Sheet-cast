@@ -20,8 +20,9 @@
             "de"
           ],
           "soundingKey": "C",
-          "bpm": 80,
+          "bpm": 96,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "silent-night.mid"
         },
         {
@@ -40,8 +41,9 @@
             "de"
           ],
           "soundingKey": "C",
-          "bpm": 80,
+          "bpm": 96,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "ticha-noc.mid"
         },
         {
@@ -58,8 +60,9 @@
             "cs"
           ],
           "soundingKey": "G",
-          "bpm": 120,
+          "bpm": 100,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "jingle-bells.mid"
         },
         {
@@ -74,8 +77,9 @@
             "en"
           ],
           "soundingKey": "F",
-          "bpm": 112,
+          "bpm": 136,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "deck-the-halls.mid"
         },
         {
@@ -90,8 +94,9 @@
             "en"
           ],
           "soundingKey": "G",
-          "bpm": 108,
+          "bpm": 144,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "we-wish-you.mid"
         },
         {
@@ -100,7 +105,7 @@
           "titles": {
             "en": "O Come, All Ye Faithful",
             "la": "Adeste Fideles",
-            "cs": "Purpura"
+            "cs": "Pojďme všichni spolu"
           },
           "file": "adeste-fideles.abc",
           "defaultLyricLang": "en",
@@ -110,8 +115,9 @@
             "cs"
           ],
           "soundingKey": "G",
-          "bpm": 100,
+          "bpm": 94,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "adeste-fideles.mid"
         },
         {
@@ -126,8 +132,9 @@
             "en"
           ],
           "soundingKey": "D",
-          "bpm": 96,
+          "bpm": 80,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "joy-to-the-world.mid"
         },
         {
@@ -144,6 +151,7 @@
           "soundingKey": "F",
           "bpm": 108,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "hark-the-herald.mid"
         },
         {
@@ -174,8 +182,9 @@
             "en"
           ],
           "soundingKey": "D",
-          "bpm": 100,
+          "bpm": 86,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "the-first-noel.mid"
         },
         {
@@ -190,8 +199,9 @@
             "en"
           ],
           "soundingKey": "F",
-          "bpm": 96,
+          "bpm": 94,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "away-in-a-manger.mid"
         },
         {
@@ -224,8 +234,9 @@
             "en"
           ],
           "soundingKey": "Emin",
-          "bpm": 92,
+          "bpm": 76,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "what-child-is-this.mid"
         },
         {
@@ -240,8 +251,9 @@
             "en"
           ],
           "soundingKey": "Emin",
-          "bpm": 108,
+          "bpm": 132,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "god-rest-ye.mid"
         },
         {
@@ -292,8 +304,9 @@
             "cs"
           ],
           "soundingKey": "F",
-          "bpm": 100,
+          "bpm": 88,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "o-christmas-tree.mid"
         },
         {
@@ -362,6 +375,7 @@
           "soundingKey": "G",
           "bpm": 100,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "holly-and-ivy.mid"
         },
         {
@@ -376,8 +390,9 @@
             "en"
           ],
           "soundingKey": "G",
-          "bpm": 116,
+          "bpm": 144,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "ding-dong-merrily.mid"
         },
         {
@@ -456,8 +471,9 @@
             "cs"
           ],
           "soundingKey": "G",
-          "bpm": 108,
+          "bpm": 114,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "nesem-vam-noviny.mid"
         },
         {
@@ -590,9 +606,9 @@
         },
         {
           "id": "purpura",
-          "title": "Purpura",
+          "title": "Pojďme všichni spolu (Adeste fideles)",
           "titles": {
-            "cs": "Purpura",
+            "cs": "Pojďme všichni spolu (Adeste fideles)",
             "en": "O Come, All Ye Faithful",
             "la": "Adeste Fideles"
           },
@@ -604,8 +620,9 @@
             "cs"
           ],
           "soundingKey": "G",
-          "bpm": 100,
+          "bpm": 94,
           "list": "vanoce",
+          "midiArrangement": true,
           "midi": "purpura.mid"
         },
         {

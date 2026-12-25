@@ -13,6 +13,7 @@ data class Score(
     val soundingKey: String = "",
     val bpm: Int = 100,
     val midiFile: String = "",
+    val midiArrangement: Boolean = false,
 )
 
 enum class ScoreSource { BUNDLED, SAMPLE, IMPORTED, PASTED }

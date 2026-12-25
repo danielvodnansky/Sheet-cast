@@ -1,6 +1,4 @@
 (function (root) {
-  const SOUND_FONT = "https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/";
-
   function ScorePlayer(options) {
     this.paper = options.paper;
     this.karaoke = options.karaoke;
@@ -8,7 +6,7 @@
     this.onEvent = options.onEvent || function () {};
     this.abc = "";
     this.visualObj = null;
-    this.synth = null;
+    this._playId = 0;
     this.audioContext = null;
     this.timing = null;
     this.playing = false;
@@ -29,8 +27,6 @@
     this._lyricIndex = 0;
     this._noteEventCount = 0;
     this._startedAt = 0;
-    this._pausedAt = 0;
-    this._fallback = false;
     this._fallbackNodes = [];
     this.midiUrl = "";
     this.midiPlayer = null;
@@ -99,12 +95,22 @@
     scoreEl.style.overflow = "visible";
     scoreEl.style.height = "auto";
     this._noteEls = Array.from(this.paper.querySelectorAll(".abcjs-note"));
-    this._lyricSyllables = lyricsApi.syllables(parsed.byLang[this.lyricLang] || []);
+    this._melodyIndex = -1;
+    this._lyricSyllables = [];
+    this._syllableAtNote = lyricsApi.syllables(parsed.byLang[this.lyricLang] || []).map(token => {
+      // An underscore is a further note sung on the same syllable.
+      if (token) this._lyricSyllables.push(token.replace(/~/g, " "));
+      return Math.max(0, this._lyricSyllables.length - 1);
+    });
     this._lyricIndex = 0;
     this._noteEventCount = 0;
     this._renderKaraoke();
-    const meter = this.visualObj.getMeter ? this.visualObj.getMeter() : null;
-    const tempo = this.visualObj.getBpm ? this.visualObj.getBpm() : null;
+    const meter = this.abc.match(/^M:\s*(\d+)\/(\d+)/m);
+    this.barQuarters = meter ? 4 * Number(meter[1]) / Number(meter[2]) : 4;
+    this.barBeats = meter ? Number(meter[1]) : 4;
+    if (meter && meter[2] === "8" && this.barBeats % 3 === 0) this.barBeats /= 3;
+    const qpm = this.abc.match(/^Q:\s*1\/4=(\d+)/m);
+    const tempo = qpm ? Number(qpm[1]) : this.visualObj.getBpm();
     if (tempo) this.baseBpm = tempo;
     this.duration = this._estimateDuration();
     this.onEvent({
@@ -178,6 +184,7 @@
   ScorePlayer.prototype.load = function (abc, opts) {
     opts = opts || {};
     this.stop(true);
+    this.midiSong = null;
     this.abc = abc || "";
     if (opts.lyricLang) this.lyricLang = opts.lyricLang;
     if (typeof opts.clarinet === "boolean") this.clarinet = opts.clarinet;
@@ -233,74 +240,54 @@
       const fonts = new root.KaraokeMidi.SoundFonts(this._asset("soundfonts"));
       this.midiPlayer = new root.KaraokeMidi.Player(fonts);
     }
-    this.midiSong = null;
     const loaded = this.midiUrl
       ? this.midiPlayer.loadUrl(this._asset(this.midiUrl))
-      : Promise.resolve(this.midiPlayer.loadSong(root.KaraokeMidi.fromMelody(this._melodyFromAbc())));
-    this._midiPromise = loaded.then(function (song) {
+      : Promise.resolve(null);
+    const request = loaded.catch(() => null).then(function (song) {
+      if (request !== self._midiPromise) return;
+      if (!song) song = root.KaraokeMidi.fromMelody(self._melodyFromAbc());
+      self.midiPlayer.song = song;
       self.midiSong = song;
       self.duration = self._estimateDuration();
       self._emitPosition();
       return song;
-    }).catch(function () {
-      const song = self.midiPlayer.loadSong(root.KaraokeMidi.fromMelody(self._melodyFromAbc()));
-      self.midiSong = song;
-      self.duration = self._estimateDuration();
-      return song;
     });
+    this._midiPromise = request;
   };
 
   ScorePlayer.prototype.setLyricLang = function (lang) {
     this.lyricLang = lang;
-    const pos = this.position;
-    const wasPlaying = this.playing;
     this.render();
-    this.seek(pos);
-    if (wasPlaying) this.play();
+    this._refreshCursor();
   };
 
   ScorePlayer.prototype.setClarinet = function (on) {
     this.clarinet = !!on;
-    const pos = this.position;
     this.render();
-    this.seek(pos);
+    this._refreshCursor();
   };
 
   ScorePlayer.prototype.setTranspose = function (semitones) {
     this.userTranspose = Math.max(-6, Math.min(6, Number(semitones) || 0));
-    const pos = this.position;
-    const wasPlaying = this.playing;
     this.render();
-    this.seek(pos);
-    if (wasPlaying) this.play();
+    this.seek(this.position);
     this.onEvent({ type: "TRANSPOSE", transpose: this.userTranspose });
   };
 
   ScorePlayer.prototype.setFullscreen = function (on) {
     this.fullscreen = !!on;
     document.body.classList.toggle("fullscreen", this.fullscreen);
-    if (this.abc) this.render();
+    if (this.abc) {
+      this.render();
+      this._refreshCursor();
+    }
   };
 
   ScorePlayer.prototype.setTempo = function (percent) {
+    const sourcePosition = this.position * this.tempoPercent / 100;
     this.tempoPercent = Math.max(50, Math.min(150, Number(percent) || 100));
     this.duration = this._estimateDuration();
-    if (this.synth && this.synth.setWarp) {
-      try { this.synth.setWarp(this.tempoPercent / 100); } catch (e) {}
-    }
-    if (this.playing) {
-      this._startedAt = performance.now() - this.position * 1000;
-      this._startTiming();
-      if (this.midiPlayer && this.midiSong) {
-        this.midiPlayer.play(this.audioContext, {
-          position: this.position,
-          rate: this.tempoPercent / 100,
-          transpose: this._midiTranspose(),
-        });
-      } else if (this._fallback) {
-        this._startFallbackAudio();
-      }
-    }
+    this.seek(sourcePosition * 100 / this.tempoPercent);
     this.onEvent({ type: "TEMPO", tempoPercent: this.tempoPercent, bpm: this.effectiveBpm() });
   };
 
@@ -326,14 +313,14 @@
     gain.connect(ctx.destination);
     osc.start(when);
     osc.stop(when + 0.13);
+    this._fallbackNodes.push(osc);
   };
 
   ScorePlayer.prototype._countIn = function () {
-    const self = this;
     const ctx = this.ensureAudio();
     const bpm = this.effectiveBpm();
-    const beat = 60 / bpm;
-    const beats = 4;
+    const beats = this.barBeats;
+    const beat = 60 / bpm * this.barQuarters / beats;
     const start = ctx.currentTime + 0.05;
     for (let i = 0; i < beats; i++) {
       this._click(start + i * beat, i === 0 ? 1200 : 880);
@@ -342,51 +329,6 @@
     return new Promise(function (resolve) {
       setTimeout(resolve, beats * beat * 1000);
     });
-  };
-
-  ScorePlayer.prototype._withTimeout = function (promise, ms) {
-    return new Promise(function (resolve, reject) {
-      const timer = setTimeout(function () {
-        reject(new Error("timeout"));
-      }, ms);
-      promise.then(
-        function (value) {
-          clearTimeout(timer);
-          resolve(value);
-        },
-        function (err) {
-          clearTimeout(timer);
-          reject(err);
-        },
-      );
-    });
-  };
-
-  ScorePlayer.prototype._prepareSynth = function () {
-    const self = this;
-    this._fallback = false;
-    this._stopFallbackAudio();
-    if (this.midiPlayer) this.midiPlayer.stop();
-    this.ensureAudio();
-    if (this.midiPlayer && this.midiSong) {
-      return this.midiPlayer.soundFonts.ensure().then(function () {
-        return self.midiPlayer.play(self.audioContext, {
-          position: self.position,
-          rate: self.tempoPercent / 100,
-          transpose: self._midiTranspose(),
-        });
-      }).catch(function () {
-        self.setStatus("Using simple backing tone");
-        return self._prepareFallback();
-      });
-    }
-    return this._prepareFallback();
-  };
-
-  ScorePlayer.prototype._prepareFallback = function () {
-    this._fallback = true;
-    this.synth = null;
-    return Promise.resolve();
   };
 
   ScorePlayer.prototype._midiFromAbcName = function (name) {
@@ -446,28 +388,72 @@
     });
   };
 
-  ScorePlayer.prototype.play = function () {
-    const self = this;
-    if (!this.visualObj) return Promise.resolve();
-    this.ensureAudio();
-    const startPlayback = function () {
-      const ready = self._midiPromise || Promise.resolve();
-      return ready.then(function () {
-        return self._prepareSynth();
-      }).then(function () {
-        if (self._fallback) self._startFallbackAudio();
-        self.playing = true;
-        self._startedAt = performance.now() - self.position * 1000;
-        self._tick();
-        self._startTiming();
-        self.setStatus("Playing");
-        self.onEvent({ type: "PLAYBACK_STATE", state: "PLAYING", position: self.position });
-      });
-    };
-    if (this.countIn && this.position < 0.05) {
-      return this._countIn().then(startPlayback);
+  ScorePlayer.prototype.play = async function (resume = false) {
+    if (!this.visualObj) return;
+    const playId = ++this._playId;
+    const ctx = this.ensureAudio();
+    cancelAnimationFrame(this.raf);
+    this._stopFallbackAudio();
+    if (this.midiPlayer) this.midiPlayer.stop();
+    if (this.timing) this.timing.stop();
+    if (!resume && this.position >= this.duration) this.position = 0;
+    await this._midiPromise;
+    if (playId !== this._playId) return;
+    let startAt;
+    try {
+      if (this.midiSong) await this.midiPlayer.prepare(ctx, this._midiTranspose());
+      if (playId !== this._playId) return;
+      if (!resume && this.countIn && this.position < 0.05) await this._countIn();
+      if (playId !== this._playId) return;
+      if (this.midiSong) {
+        startAt = await this.midiPlayer.play(ctx, {
+          position: this.position,
+          rate: this.tempoPercent / 100,
+          transpose: this._midiTranspose(),
+        });
+      }
+    } catch (error) {
+      console.warn("Could not start MIDI", error);
     }
-    return startPlayback();
+    if (playId !== this._playId) return;
+    if (startAt == null) this._startFallbackAudio();
+    this.playing = true;
+    this._startedAt = (startAt == null ? ctx.currentTime : startAt) - this.position;
+    this._tick();
+    this._refreshCursor();
+    this.setStatus("Playing");
+    this.onEvent({ type: "PLAYBACK_STATE", state: "PLAYING", position: this.position });
+  };
+
+  ScorePlayer.prototype._refreshCursor = function () {
+    if (this.midiSong && this.midiSong.melody && this.midiSong.melody.length) {
+      this._followMelody();
+    } else if (this.playing) {
+      this._startTiming();
+    }
+    this._emitPosition();
+  };
+
+  // The arranged editions have one displayed note per lead attack. Follow the
+  // actual tempo map, including the ritardando, rather than a second ABC clock.
+  ScorePlayer.prototype._followMelody = function () {
+    const melody = this.midiSong && this.midiSong.melody;
+    if (!melody || !melody.length) return;
+    const time = this.position * this.tempoPercent / 100;
+    let i = melody.findIndex(note => note.time > time + 1e-6);
+    i = (i < 0 ? melody.length : i) - 1;
+    if (i >= 0 && time >= melody[i].time + melody[i].duration) i = -1;
+    if (this._melodyIndex === i) return;
+    this._melodyIndex = i;
+    this.paper.querySelectorAll(".abcjs-note_selected").forEach(el => el.classList.remove("abcjs-note_selected"));
+    if (i < 0) return;
+    const el = this._noteEls[i];
+    if (el) {
+      el.classList.add("abcjs-note_selected");
+      this._scrollToEvent();
+    }
+    this._lyricIndex = this._syllableAtNote[i] || 0;
+    this._renderKaraoke();
   };
 
   ScorePlayer.prototype._startTiming = function () {
@@ -502,9 +488,6 @@
         if (el && el.classList) el.classList.add("abcjs-note_selected");
       });
     });
-    if (typeof ev.milliseconds === "number") {
-      this.position = ev.milliseconds / 1000;
-    }
     this._noteEventCount += 1;
     this._lyricIndex = Math.min(
       Math.max(0, (this._lyricSyllables || []).length - 1),
@@ -526,15 +509,23 @@
     if (!this.karaoke) return;
     const syl = this._lyricSyllables || [];
     const i = Math.max(0, this._lyricIndex || 0);
-    const windowSyl = syl.slice(Math.max(0, i - 2), i + 8);
-    const html = windowSyl
-      .map(function (s, idx) {
-        const abs = Math.max(0, i - 2) + idx;
-        const cls = abs === i ? "syl current" : abs < i ? "syl sung" : "syl";
-        return '<span class="' + cls + '">' + s.replace(/-/g, "") + "</span>";
-      })
-      .join(" ");
-    this.karaoke.innerHTML = html || "<span class='syl'>♪ backing track</span>";
+    let first = Math.max(0, i - 2);
+    while (first && syl[first - 1].endsWith("-")) first--;
+    this.karaoke.textContent = syl.length ? "" : "♪";
+    let word;
+    for (let j = first; j < syl.length && (j < i + 8 || syl[j - 1].endsWith("-")); j++) {
+      if (!word || !syl[j - 1].endsWith("-")) {
+        word = document.createElement("span");
+        word.style.whiteSpace = "nowrap";
+        if (j !== first) this.karaoke.appendChild(document.createTextNode(" "));
+        this.karaoke.appendChild(word);
+      }
+      const span = document.createElement("span");
+      span.className = j === i ? "syl current" : j < i ? "syl sung" : "syl";
+      span.style.marginRight = "0";
+      span.textContent = syl[j].replace(/-$/, "");
+      word.appendChild(span);
+    }
   };
 
   ScorePlayer.prototype._tick = function () {
@@ -542,9 +533,10 @@
     cancelAnimationFrame(this.raf);
     const step = function () {
       if (!self.playing) return;
-      self.position = Math.min(self.duration, (performance.now() - self._startedAt) / 1000);
+      self.position = Math.max(0, Math.min(self.duration, self.audioContext.currentTime - self._startedAt));
+      self._followMelody();
       self._emitPosition();
-      if (self.position >= self.duration - 0.05) {
+      if (self.position >= self.duration) {
         self._onEnded();
         return;
       }
@@ -555,8 +547,8 @@
 
   ScorePlayer.prototype._onEnded = function () {
     if (this.loop) {
-      this.seek(0);
-      this.play();
+      this.position = 0;
+      this.play(true);
       return;
     }
     this.pause();
@@ -566,6 +558,7 @@
   };
 
   ScorePlayer.prototype.pause = function () {
+    this._playId++;
     this.playing = false;
     cancelAnimationFrame(this.raf);
     if (this.midiPlayer) this.midiPlayer.stop();
@@ -578,6 +571,7 @@
   };
 
   ScorePlayer.prototype.stop = function (silent) {
+    this._playId++;
     this.playing = false;
     cancelAnimationFrame(this.raf);
     if (this.midiPlayer) this.midiPlayer.stop();
@@ -586,6 +580,8 @@
       try { this.timing.stop(); } catch (e) {}
     }
     this.position = 0;
+    this._melodyIndex = -1;
+    this.paper.querySelectorAll(".abcjs-note_selected").forEach(el => el.classList.remove("abcjs-note_selected"));
     this._lyricIndex = 0;
     this._noteEventCount = 0;
     this._renderKaraoke();
@@ -597,18 +593,9 @@
 
   ScorePlayer.prototype.seek = function (seconds) {
     this.position = Math.max(0, Math.min(this.duration, Number(seconds) || 0));
-    this._startedAt = performance.now() - this.position * 1000;
-    if (this.synth && this.synth.seek) {
-      try { this.synth.seek(this.duration ? this.position / this.duration : 0); } catch (e) {}
-    }
+    this._followMelody();
     this._emitPosition();
-    if (this.playing && this.midiPlayer && this.midiSong) {
-      this.midiPlayer.play(this.audioContext, {
-        position: this.position,
-        rate: this.tempoPercent / 100,
-        transpose: this._midiTranspose(),
-      });
-    }
+    if (this.playing) return this.play(true);
   };
 
   ScorePlayer.prototype.seekFraction = function (fraction) {
@@ -616,8 +603,7 @@
   };
 
   ScorePlayer.prototype.nudgeBars = function (bars) {
-    const meterBeats = 4;
-    const barSec = (60 / this.effectiveBpm()) * meterBeats;
+    const barSec = (60 / this.effectiveBpm()) * this.barQuarters;
     this.seek(this.position + bars * barSec);
   };
 

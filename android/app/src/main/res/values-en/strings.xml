@@ -4,6 +4,8 @@
     <string name="library">Library</string>
     <string name="saved_songs">Saved songs</string>
     <string name="vanoce">Vánoce</string>
+    <string name="midi_arrangement">MIDI arrangement</string>
+    <string name="arrangements_only">MIDI arrangements only (%1$d)</string>
     <string name="sample">Sample</string>
     <string name="import_score">Import</string>
     <string name="paste_abc">Paste ABC</string>

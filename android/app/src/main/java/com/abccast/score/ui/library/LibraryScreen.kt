@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -39,6 +41,7 @@ fun LibraryScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     var renameTarget by remember { mutableStateOf<Score?>(null) }
     var deleteTarget by remember { mutableStateOf<Score?>(null) }
+    var arrangementsOnly by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -72,7 +75,13 @@ fun LibraryScreen(
             ScoreListItem(state.sample, onOpen = { onOpen(state.sample) })
 
             SectionTitle(stringResource(R.string.vanoce))
-            state.vanoce.forEach { score ->
+            FilterChip(
+                selected = arrangementsOnly,
+                onClick = { arrangementsOnly = !arrangementsOnly },
+                label = { Text(stringResource(R.string.arrangements_only, state.vanoce.count { it.midiArrangement })) },
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            state.vanoce.filter { !arrangementsOnly || it.midiArrangement }.forEach { score ->
                 ScoreListItem(score, onOpen = { onOpen(score) })
             }
 

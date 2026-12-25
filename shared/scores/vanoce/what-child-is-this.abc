@@ -1,15 +1,11 @@
 X:1
 T:What Child Is This
 C:Traditional English (Greensleeves)
-M:6/8
-L:1/8
-Q:1/4=92
+M:3/4
+L:1/16
+Q:1/4=76
 K:Emin
-%%score 1
-%%lyric-lang en
 V:1
-E2 | G4 A2 | B2 c B | A4 F2 | D2 E F | G4 E2 | E2 ^D E | B,4 E2 |
-G4 A2 | B2 c B | A4 F2 | D2 E F | G2 F E | ^D4 E2 | E6 |
+E2 | G4 A2 B3 c1 B2 | A4 F2 D3 E1 F2 | G4 E2 E3 ^D1 E2 | F6 B,4 E2 | G4 A2 B3 c1 B2 | A4 F2 D3 E1 F2 | G3 F1 E2 ^D3 ^C1 D2 | E6 E6 | d6 d3 c1 B2 | A4 F2 D3 E1 F2 | G4 E2 E3 ^D1 E2 | F4 ^D2 B,6 | d6 d3 c1 B2 | A4 F2 D3 E1 F2 | G3 F1 E2 ^D3 ^C1 D2 | E6 E6 |]
 %%lyric-lang en
-w: What child is this, who laid to rest, on Ma- ry's lap is sleep- ing
-w: whom an- gels greet with an- thems sweet, while shep- herds watch are keep- ing
+w: What Child is this, _ who laid to rest, _ on Ma- ry’s lap _ is sleep- ing? Whom an- gels greet _ with an- thems sweet, _ while shep- _ herds watch _ are keep- ing? This, this _ is Christ the King, _ whom shep- herds guard _ and an- gels sing. Haste, haste _ to bring Him laud, _ the Babe, _ the Son _ of Ma- ry!

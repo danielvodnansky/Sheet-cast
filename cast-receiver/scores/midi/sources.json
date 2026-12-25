@@ -1,99 +1,119 @@
 {
-  "sample-ticha-noc-b": {
-    "playback": "generated-from-abc",
-    "source": "Original karaoke MIDI from the bundled B-clarinet ABC encoding"
-  },
   "silent-night": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/silent-night.mid",
     "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stille_Nacht,_heilige_Nacht.mid",
-    "downloadedSeconds": 110.35
+    "downloadedSeconds": 110.35,
+    "playbackSeconds": 44.45,
+    "melodyNotes": 46
   },
   "ticha-noc": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/ticha-noc.mid",
     "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stille_Nacht,_heilige_Nacht.mid",
-    "downloadedSeconds": 110.35
+    "downloadedSeconds": 110.35,
+    "playbackSeconds": 44.45,
+    "melodyNotes": 46
   },
   "jingle-bells": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/jingle-bells.mid",
     "downloaded": "Wikimedia Commons, public domain, Jingle Bells with piano accompaniment",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Jingle_Bells_full_Ab.mid",
-    "downloadedSeconds": 144.25
+    "downloadedSeconds": 144.25,
+    "playbackSeconds": 19.29,
+    "melodyNotes": 50
   },
   "deck-the-halls": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/deck-the-halls.mid",
     "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Deck_the_Halls.mid",
-    "downloadedSeconds": 55.18
+    "downloadedSeconds": 55.18,
+    "playbackSeconds": 28.37,
+    "melodyNotes": 68
   },
   "we-wish-you": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/we-wish-you.mid",
     "downloaded": "Wikimedia Commons, public domain",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/We_Wish_You_A_Merry_Christmas.mid",
-    "downloadedSeconds": 60.5
+    "downloadedSeconds": 60.5,
+    "playbackSeconds": 30.1,
+    "melodyNotes": 84
   },
   "adeste-fideles": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/adeste-fideles.mid",
     "downloaded": "Mutopia Project, public domain, SATB",
     "downloadedUrl": "https://www.mutopiaproject.org/ftp/WadeJF/adeste_fideles/adeste_fideles.mid",
-    "downloadedSeconds": 80.0
+    "downloadedSeconds": 80.0,
+    "playbackSeconds": 51.26,
+    "melodyNotes": 62
   },
   "joy-to-the-world": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/joy-to-the-world.mid",
     "downloaded": "Mutopia Project, public domain, SATB",
     "downloadedUrl": "https://www.mutopiaproject.org/ftp/HandelGF/antioch/antioch.mid",
-    "downloadedSeconds": 38.0
+    "downloadedSeconds": 38.0,
+    "playbackSeconds": 28.61,
+    "melodyNotes": 57
   },
   "hark-the-herald": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/hark-the-herald.mid",
     "downloaded": "Wikimedia Commons, public domain",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hark!_The_Herald_Angels_Sing.mid",
-    "downloadedSeconds": 41.95
+    "downloadedSeconds": 41.95,
+    "playbackSeconds": 44.61,
+    "melodyNotes": 76
   },
   "o-little-town": {
     "playback": "generated-from-abc",
     "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
   },
   "the-first-noel": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/the-first-noel.mid",
     "downloaded": "Wikimedia Commons, public domain",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_First_Nowell.mid",
-    "downloadedSeconds": 56.18
+    "downloadedSeconds": 56.18,
+    "playbackSeconds": 51.09,
+    "melodyNotes": 72
   },
   "away-in-a-manger": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/away-in-a-manger.mid",
     "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Away_in_a_Manger_(Kirkpatrick_melody).mid",
-    "downloadedSeconds": 91.89
+    "downloadedSeconds": 91.89,
+    "playbackSeconds": 30.78,
+    "melodyNotes": 52
   },
   "angels-we-have-heard": {
     "playback": "generated-from-abc",
     "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
   },
   "what-child-is-this": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/what-child-is-this.mid",
     "downloaded": "Wikimedia Commons, public domain",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/What_Child_is_this.mid",
-    "downloadedSeconds": 121.11
+    "downloadedSeconds": 121.11,
+    "playbackSeconds": 38.47,
+    "melodyNotes": 71
   },
   "god-rest-ye": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/god-rest-ye.mid",
     "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/God_rest_you_merry,_Gentlemen.mid",
-    "downloadedSeconds": 96.03
+    "downloadedSeconds": 96.03,
+    "playbackSeconds": 35.14,
+    "melodyNotes": 67
   },
   "it-came-upon": {
     "playback": "generated-from-abc",
@@ -104,11 +124,13 @@
     "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
   },
   "o-christmas-tree": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/o-christmas-tree.mid",
     "downloaded": "Wikimedia Commons, public domain",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/O_Tannenbaum.mid",
-    "downloadedSeconds": 44.68
+    "downloadedSeconds": 44.68,
+    "playbackSeconds": 24.7,
+    "melodyNotes": 46
   },
   "twelve-days": {
     "playback": "generated-from-abc",
@@ -123,18 +145,22 @@
     "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
   },
   "holly-and-ivy": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/holly-and-ivy.mid",
     "downloaded": "Wikimedia Commons, public domain",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Holly_and_the_Ivy_(Cecil_James_Sharp_1911).mid",
-    "downloadedSeconds": 74.8
+    "downloadedSeconds": 74.8,
+    "playbackSeconds": 28.94,
+    "melodyNotes": 60
   },
   "ding-dong-merrily": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/ding-dong-merrily.mid",
     "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ding!_dong!_merrily_on_high.mid",
-    "downloadedSeconds": 76.87
+    "downloadedSeconds": 76.87,
+    "playbackSeconds": 40.13,
+    "melodyNotes": 108
   },
   "once-in-royal": {
     "playback": "generated-from-abc",
@@ -153,11 +179,13 @@
     "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
   },
   "nesem-vam-noviny": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "playback": "source-arrangement",
+    "source": "sources/nesem-vam-noviny.mid",
     "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff of the related carol Kommet, ihr Hirten",
     "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kommet,_ihr_Hirten.mid",
-    "downloadedSeconds": 63.22
+    "downloadedSeconds": 63.22,
+    "playbackSeconds": 21.7,
+    "melodyNotes": 58
   },
   "pujdem-spolu-do-betlema": {
     "playback": "generated-from-abc",
@@ -192,8 +220,13 @@
     "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
   },
   "purpura": {
-    "playback": "generated-from-abc",
-    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+    "playback": "source-arrangement",
+    "source": "sources/adeste-fideles.mid",
+    "downloaded": "Mutopia Project, public domain, SATB",
+    "downloadedUrl": "https://www.mutopiaproject.org/ftp/WadeJF/adeste_fideles/adeste_fideles.mid",
+    "downloadedSeconds": 80.0,
+    "playbackSeconds": 51.26,
+    "melodyNotes": 62
   },
   "den-preslavny": {
     "playback": "generated-from-abc",
@@ -242,5 +275,14 @@
   "stesti-zdravi": {
     "playback": "generated-from-abc",
     "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "sample-ticha-noc-b": {
+    "playback": "source-arrangement",
+    "source": "sources/ticha-noc.mid",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stille_Nacht,_heilige_Nacht.mid",
+    "downloadedSeconds": 110.35,
+    "playbackSeconds": 44.45,
+    "melodyNotes": 46
   }
 }

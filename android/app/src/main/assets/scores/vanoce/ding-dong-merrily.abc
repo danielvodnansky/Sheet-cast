@@ -2,14 +2,10 @@ X:1
 T:Ding Dong Merrily on High
 C:16th-century French melody
 M:4/4
-L:1/4
-Q:1/4=116
+L:1/16
+Q:1/4=144
 K:G
-%%score 1
-%%lyric-lang en
 V:1
-G2 A2 | B2 G2 | A2 B2 | c4 | B2 A2 | G2 A2 | G4 |
-d2 d2 | c2 B2 | A2 G2 | A4 | G2 A2 | B2 G2 | G4 |
+G4 G4 A2 G2 F2 E2 | D12 D4 | E4 G4 G4 F4 | G8 G8 | G4 G4 A2 G2 F2 E2 | D12 D4 | E4 G4 G4 F4 | G8 G8 | d6 c2 B2 c2 d2 B2 | c6 B2 A2 B2 c2 A2 | B6 A2 G2 A2 B2 G2 | A6 G2 F2 G2 A2 F2 | G6 F2 E2 F2 G2 E2 | F6 E2 D4 D4 | E4 G4 G4 F4 | G8 G8 | d6 c2 B2 c2 d2 B2 | c6 B2 A2 B2 c2 A2 | B6 A2 G2 A2 B2 G2 | A6 G2 F2 G2 A2 F2 | G6 F2 E2 F2 G2 E2 | F6 E2 D4 D4 | E4 G4 G4 F4 | G8 G8 |]
 %%lyric-lang en
-w: Ding dong mer- ri- ly on high, in heav'n the bells are ring- ing
-w: ding dong, ver- i- ly the sky is riv'n with an- gel sing- ing
+w: Ding dong! Mer- ri- ly on high, in heav’n the bells are ring- ing. Ding dong! Ver- i- ly the sky is riv’n with an- gel sing- ing. Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, ho- san- na in ex- cel- sis! Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, ho- san- na in ex- cel- sis!

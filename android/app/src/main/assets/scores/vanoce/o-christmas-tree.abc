@@ -4,22 +4,14 @@ T:O Tannenbaum
 T:Ó, jedličko
 C:Traditional German
 M:3/4
-L:1/4
-Q:1/4=100
+L:1/16
+Q:1/4=88
 K:F
-%%score 1
-%%lyric-lang en
-%%lyric-lang de
-%%lyric-lang cs
 V:1
-C2 | F2 F2 | F2 G2 | A2 A2 | A2 G2 | A2 B2 | c4 | c2 A2 |
-B2 B2 | B2 A2 | G2 G2 | F4 | C2 F2 | F2 F2 | G2 A2 | F4 |
+C2 | F3 F1 F6 G2 | A3 A1 A6 A2 | G2 A2 B4 E4 | G4 F6 c2 | c2 A2 d6 c2 | c2 B2 B6 B2 | B2 G2 c6 B2 | B2 A2 A6 C2 | F3 F1 F6 G2 | A3 A1 A6 A2 | G2 A2 B4 E4 | G4 F6 |]
 %%lyric-lang en
-w: O Christ- mas tree, O Christ- mas tree, thy leaves are so un- chang- ing
-w: O Christ- mas tree, O Christ- mas tree, thy leaves are so un- chang- ing
+w: O Christ- mas tree, O Christ- mas tree, thy leaves are so un- chang- ing. Not on- ly green when sum- mer’s here, but al- so when ’tis cold and drear. O Christ- mas tree, O Christ- mas tree, thy leaves are so un- chang- ing.
 %%lyric-lang de
-w: O Tan- nen- baum, o Tan- nen- baum, wie treu sind dei- ne Blät- ter
-w: O Tan- nen- baum, o Tan- nen- baum, wie treu sind dei- ne Blät- ter
+w: O Tan- nen- baum, o Tan- nen- baum, wie treu sind dei- ne Blät- ter! Du grünst nicht nur zur Som- mer- zeit, nein, auch im Win- ter, wenn es schneit. O Tan- nen- baum, o Tan- nen- baum, wie treu sind dei- ne Blät- ter!
 %%lyric-lang cs
-w: Ó jed- li- čko, ó jed- li- čko, jak věr- né tvé jsou list- í
-w: Ó jed- li- čko, ó jed- li- čko, jak věr- né tvé jsou list- í
+w: Ó jed- lič- ko, ó jed- lič- ko, jak stá- le ze- le- ná jsi! Ty ze- le- ná jsi ce- lý rok, i když nám zmrz- ne ti- chý tok. Ó jed- lič- ko, ó jed- lič- ko, jak stá- le ze- le- ná jsi!

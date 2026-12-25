@@ -11,6 +11,9 @@ from pathlib import Path
 
 import mido
 
+from arrangements import EDITIONS, arrange, notation
+from verse_lyrics import VERSES
+
 ROOT = Path(__file__).resolve().parents[1]
 ABC_DIR = ROOT / "shared/scores/vanoce"
 SAMPLE_ABC = ROOT / "shared/scores/samples/ticha-noc-b-clarinet.abc"
@@ -267,6 +270,33 @@ def write_karaoke_midi(path: Path, parsed: dict) -> float:
     return seconds
 
 
+def build_edition(name, source_path, abc_path, playback_path, key, languages, written_shift=0):
+    edition = EDITIONS[name]
+    midi, lead = arrange(name, mido.MidiFile(source_path), written_shift)
+    # Preserve titles and attribution while replacing the old short ABC sketch.
+    header = abc_path.read_text().split("M:", 1)[0]
+    lines = [header.rstrip(), f"M:{edition.meter}", "L:1/16", f"Q:1/4={edition.bpm}", f"K:{key}"]
+    if written_shift:
+        lines.append("%%clarinet written")
+    lines.extend(["V:1", notation(lead, key, edition)])
+    for language in languages:
+        lyrics = " ".join(VERSES[name][language])
+        if len(lyrics.split()) != len(lead):
+            raise ValueError(f"Unaligned verse: {name} / {language}")
+        lines.extend([f"%%lyric-lang {language}", "w: " + lyrics])
+    abc_path.write_text("\n".join(lines) + "\n")
+    midi.save(playback_path)
+    return {
+        "playback": "source-arrangement",
+        "source": f"sources/{source_path.name}",
+        "downloaded": DOWNLOADS[name][1],
+        "downloadedUrl": DOWNLOADS[name][0],
+        "downloadedSeconds": round(midi_duration(source_path), 2),
+        "playbackSeconds": round(midi.length, 2),
+        "melodyNotes": len(lead),
+    }
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     SOURCE_DIR.mkdir(parents=True, exist_ok=True)
@@ -274,36 +304,37 @@ def main() -> None:
     songs = catalog["lists"][0]["songs"]
     sources = {}
 
-    sample_parsed = parse_abc(SAMPLE_ABC.read_text())
-    write_karaoke_midi(OUT_DIR / "sample-ticha-noc-b.mid", sample_parsed)
-    sources["sample-ticha-noc-b"] = {
-        "playback": "generated-from-abc",
-        "source": "Original karaoke MIDI from the bundled B-clarinet ABC encoding",
-    }
-
-    seen_files = set()
+    if DOWNLOADS.keys() != EDITIONS.keys() or EDITIONS.keys() != VERSES.keys():
+        raise ValueError("Each source requires a reviewed track selection and verse")
     for song in songs:
         song_id = song["id"]
         abc_path = ABC_DIR / song["file"]
-        parsed = parse_abc(abc_path.read_text())
         playback_path = OUT_DIR / f"{song_id}.mid"
         source_info = {
             "playback": "generated-from-abc",
             "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
         }
-        if song_id in DOWNLOADS:
-            url, label = DOWNLOADS[song_id]
-            source_path = SOURCE_DIR / f"{song_id}.mid"
-            if download(url, source_path):
-                source_info["downloaded"] = label
-                source_info["downloadedUrl"] = url
-                source_info["downloadedSeconds"] = round(midi_duration(source_path), 2)
-        write_karaoke_midi(playback_path, parsed)
+        # A translated catalog alias can share its score and source arrangement.
+        source_id = song_id if song_id in DOWNLOADS else abc_path.stem
+        if source_id in DOWNLOADS:
+            source_path = SOURCE_DIR / f"{source_id}.mid"
+            if not source_path.exists() and not download(DOWNLOADS[source_id][0], source_path):
+                raise FileNotFoundError(source_path)
+            source_info = build_edition(source_id, source_path, abc_path, playback_path,
+                                        song["soundingKey"], song["lyricLangs"])
+            song["bpm"] = EDITIONS[source_id].bpm
+            song["midiArrangement"] = True
+        else:
+            song.pop("midiArrangement", None)
+            write_karaoke_midi(playback_path, parse_abc(abc_path.read_text()))
         song["midi"] = f"{song_id}.mid"
         sources[song_id] = source_info
-        seen_files.add(song["file"])
         print(f"wrote {playback_path.name}")
 
+    sources["sample-ticha-noc-b"] = build_edition(
+        "ticha-noc", SOURCE_DIR / "ticha-noc.mid", SAMPLE_ABC, OUT_DIR / "sample-ticha-noc-b.mid",
+        "D", ["cs", "en", "de"], written_shift=2,
+    )
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
     (OUT_DIR / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n")
     print(f"MIDI library ready in {OUT_DIR}")

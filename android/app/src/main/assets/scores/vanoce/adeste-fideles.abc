@@ -1,25 +1,17 @@
 X:1
 T:O Come, All Ye Faithful
 T:Adeste Fideles
-T:Purpura
+T:Pojďme všichni spolu
 C:John Francis Wade
 M:4/4
-L:1/4
-Q:1/4=100
+L:1/16
+Q:1/4=94
 K:G
-%%score 1
-%%lyric-lang en
-%%lyric-lang la
-%%lyric-lang cs
 V:1
-G,2 | C2 C G, C D | G,2 G, D2 | E D C D | E2 D C2 |
-C2 C2 | G2 G F E | D2 E F E | D2 C G,2 | C2 C2 |
+G4 | G8 D4 G4 | A8 D8 | B4 A4 B4 c4 | B8 A4 G4 | G8 F4 E4 | F4 G4 A4 B4 | F8 E6 D2 | D16 | d8 c4 B4 | c8 B8 | A4 B4 G4 A4 | F6 E2 D4 B4 | B4 A4 B4 c4 | B8 A4 B4 | B4 A4 B4 c4 | B8 A4 B4 | c4 B4 A4 G4 | F8 G4 c4 | B8 A6 G2 | G12 |]
 %%lyric-lang en
-w: O come, all ye faith- ful, joy- ful and tri- um- phant,
-w: O come ye, O come ye to Beth- le- hem
+w: O come, all ye faith- ful, joy- ful and tri- um- phant, O come ye, O _ come ye to Beth- le- _ hem. Come and be- hold Him, born the King of an- _ gels. O come, let us a- dore Him, O come, let us a- dore Him, O come, let us a- dore Him, Christ _ the _ Lord.
 %%lyric-lang la
-w: A- des- te fi- de- les, lae- ti tri- um- phan- tes,
-w: ve- ni- te, ve- ni- te in Beth- le- hem
+w: A- des- te fi- de- les, lae- ti tri- um- phan- tes, ve- ni- te, ve- _ ni- te in Beth- le- _ hem. Na- tum vi- de- te Re- gem an- ge- lo- _ rum. ve- ni- te a- do- re- mus, ve- ni- te a- do- re- mus, ve- ni- te a- do- re- mus, Do- _ mi- _ num.
 %%lyric-lang cs
-w: Pur- pu- ra, pur- pu- ra, ví- tej nám krá- li,
-w: poď- me, poď- me k Bet- lé- mu
+w: Pojď- me všich- ni spo- lu, ra- dost- ně a slav- ně, pojď- me se spo- _ lu dnes do Bet- lé- _ ma. V~jes- lích tam le- ží Král všech an- dě- lů _ náš. Pojď- me se mu kla- ně- ti, Pojď- me se mu kla- ně- ti, Pojď- me se mu kla- ně- ti, Krá- _ li _ všech.

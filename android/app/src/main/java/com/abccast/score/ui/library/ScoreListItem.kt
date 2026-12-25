@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,6 +39,19 @@ fun ScoreListItem(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(score.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        if (score.midiArrangement) {
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = MaterialTheme.shapes.small,
+                modifier = Modifier.padding(start = 8.dp),
+            ) {
+                Text(
+                    stringResource(R.string.midi_arrangement),
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                )
+            }
+        }
         IconButton(onClick = onOpen) {
             Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.open_player))
         }

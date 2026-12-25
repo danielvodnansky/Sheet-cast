@@ -6,6 +6,8 @@
     <string name="library">Knihovna</string>
     <string name="saved_songs">Uložené písně</string>
     <string name="vanoce">Vánoce</string>
+    <string name="midi_arrangement">MIDI aranžmá</string>
+    <string name="arrangements_only">Jen MIDI aranžmá (%1$d)</string>
     <string name="sample">Ukázka</string>
     <string name="import_score">Import</string>
     <string name="paste_abc">Vložit ABC</string>
