@@ -72,7 +72,8 @@ Or open the `android/` folder in Android Studio and run the `app` configuration.
 - Choose lyric language when a score has more than one, for example Silent Night / Tichá noc / Stille Nacht.
 - Toggle B clarinet to show written pitch (+2 semitones) and keep the backing track at sounding pitch.
 - Set speed from 50% to 150% and transpose by −6 to +6 semitones.
-- Play on the phone without Chromecast. Current notes light up while the backing track plays.
+- Play on the phone without Chromecast. Current notes light up while the MIDI accompaniment plays melody, bass, and chords.
+- Leaving the song stops playback.
 - Use the full-screen button to follow the current staff and lyrics.
 - Connect with the Cast button only when you want the TV.
 - Transport: Play/Pause, Stop, seek bar, −1/+1 bar, Loop, and a one-bar metronome count-in.

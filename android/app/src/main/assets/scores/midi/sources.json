@@ -1,0 +1,246 @@
+{
+  "sample-ticha-noc-b": {
+    "playback": "generated-from-abc",
+    "source": "Original karaoke MIDI from the bundled B-clarinet ABC encoding"
+  },
+  "silent-night": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stille_Nacht,_heilige_Nacht.mid",
+    "downloadedSeconds": 110.35
+  },
+  "ticha-noc": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stille_Nacht,_heilige_Nacht.mid",
+    "downloadedSeconds": 110.35
+  },
+  "jingle-bells": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, public domain, Jingle Bells with piano accompaniment",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Jingle_Bells_full_Ab.mid",
+    "downloadedSeconds": 144.25
+  },
+  "deck-the-halls": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Deck_the_Halls.mid",
+    "downloadedSeconds": 55.18
+  },
+  "we-wish-you": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, public domain",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/We_Wish_You_A_Merry_Christmas.mid",
+    "downloadedSeconds": 60.5
+  },
+  "adeste-fideles": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Mutopia Project, public domain, SATB",
+    "downloadedUrl": "https://www.mutopiaproject.org/ftp/WadeJF/adeste_fideles/adeste_fideles.mid",
+    "downloadedSeconds": 80.0
+  },
+  "joy-to-the-world": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Mutopia Project, public domain, SATB",
+    "downloadedUrl": "https://www.mutopiaproject.org/ftp/HandelGF/antioch/antioch.mid",
+    "downloadedSeconds": 38.0
+  },
+  "hark-the-herald": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, public domain",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hark!_The_Herald_Angels_Sing.mid",
+    "downloadedSeconds": 41.95
+  },
+  "o-little-town": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "the-first-noel": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, public domain",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_First_Nowell.mid",
+    "downloadedSeconds": 56.18
+  },
+  "away-in-a-manger": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Away_in_a_Manger_(Kirkpatrick_melody).mid",
+    "downloadedSeconds": 91.89
+  },
+  "angels-we-have-heard": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "what-child-is-this": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, public domain",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/What_Child_is_this.mid",
+    "downloadedSeconds": 121.11
+  },
+  "god-rest-ye": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/God_rest_you_merry,_Gentlemen.mid",
+    "downloadedSeconds": 96.03
+  },
+  "it-came-upon": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "we-three-kings": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "o-christmas-tree": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, public domain",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/O_Tannenbaum.mid",
+    "downloadedSeconds": 44.68
+  },
+  "twelve-days": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "good-king-wenceslas": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "o-holy-night": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "holly-and-ivy": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, public domain",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Holly_and_the_Ivy_(Cecil_James_Sharp_1911).mid",
+    "downloadedSeconds": 74.8
+  },
+  "ding-dong-merrily": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ding!_dong!_merrily_on_high.mid",
+    "downloadedSeconds": 76.87
+  },
+  "once-in-royal": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "go-tell-it": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "up-on-the-housetop": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "narodil-se-kristus-pan": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "nesem-vam-noviny": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment",
+    "downloaded": "Wikimedia Commons, CC0, setting by Peter Gerloff of the related carol Kommet, ihr Hirten",
+    "downloadedUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kommet,_ihr_Hirten.mid",
+    "downloadedSeconds": 63.22
+  },
+  "pujdem-spolu-do-betlema": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "stedry-vecer-nastal": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "vesele-vanocni-hody": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "jak-jsi-krasne-nevinatko": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "chtic-aby-spal": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "slyste-slyste-pastuskove": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "dej-buh-stesti": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "pasli-ovce-valasi": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "purpura": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "den-preslavny": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "co-to-znamena": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "byla-cesta": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "sem-sem-pastyrove": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "vzhuru-bratri-mili": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "zvestujem-vam-radost": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "my-tri-kralove": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "pochvalen-bud": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "v-jeslich-dite-spinka": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "ja-bych-rad-k-betlemu": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "hajej-nynej": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  },
+  "stesti-zdravi": {
+    "playback": "generated-from-abc",
+    "source": "Karaoke MIDI generated from the bundled public-domain ABC melody, with bass and chord accompaniment"
+  }
+}

@@ -97,6 +97,7 @@ class PlayerViewModel(
             .put("tempoPercent", play.tempoPercent)
             .put("loop", play.loop)
             .put("theme", theme)
+            .put("midiUrl", found.midiFile)
         preview?.loadScore(found.abc, opts)
         preview?.setTheme(theme)
         if (cast.connected.value) {
@@ -111,7 +112,8 @@ class PlayerViewModel(
                     .put("transpose", play.transpose)
                     .put("tempoPercent", play.tempoPercent)
                     .put("loop", play.loop)
-                    .put("theme", theme),
+                    .put("theme", theme)
+                    .put("midiUrl", found.midiFile),
             )
         }
     }
@@ -215,6 +217,16 @@ class PlayerViewModel(
         val value = if (theme == ReceiverTheme.PAPER) "paper" else "dark"
         preview?.setTheme(value)
         if (cast.connected.value) cast.send(CastCommands.SET_THEME, JSONObject().put("theme", value))
+    }
+
+    fun leave() {
+        stop()
+        preview?.stopPlayback()
+    }
+
+    override fun onCleared() {
+        leave()
+        super.onCleared()
     }
 
     fun reset() {

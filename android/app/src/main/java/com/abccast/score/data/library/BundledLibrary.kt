@@ -35,6 +35,7 @@ class BundledLibrary(private val context: Context) {
                                 soundingKey = song.optString("soundingKey"),
                                 bpm = song.optInt("bpm", 100),
                                 list = song.optString("list", listObj.getString("id")),
+                                midi = song.optString("midi"),
                             ),
                         )
                     }
@@ -62,6 +63,7 @@ class BundledLibrary(private val context: Context) {
             alreadyWrittenForClarinet = true,
             soundingKey = "C",
             bpm = 80,
+            midiFile = "scores/midi/sample-ticha-noc-b.mid",
         )
     }
 
@@ -79,6 +81,7 @@ class BundledLibrary(private val context: Context) {
                 clarinetDefault = false,
                 soundingKey = song.soundingKey,
                 bpm = song.bpm,
+                midiFile = if (song.midi.isBlank()) "" else "scores/midi/${song.midi}",
             )
         }
     }

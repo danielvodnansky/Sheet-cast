@@ -32,6 +32,9 @@
     this._pausedAt = 0;
     this._fallback = false;
     this._fallbackNodes = [];
+    this.midiUrl = "";
+    this.midiPlayer = null;
+    this.midiSong = null;
   }
 
   ScorePlayer.prototype.setStatus = function (text) {
@@ -157,12 +160,19 @@
   };
 
   ScorePlayer.prototype._estimateDuration = function () {
-    if (!this.visualObj) return 1;
-    try {
-      const total = this.visualObj.getTotalTime ? this.visualObj.getTotalTime() : 0;
-      if (total) return total * (100 / this.tempoPercent);
-    } catch (e) {}
+    const base = this.midiSong && this.midiSong.duration
+      ? this.midiSong.duration
+      : (this.visualObj && this.visualObj.getTotalTime ? this.visualObj.getTotalTime() : 0);
+    if (base) return base * (100 / this.tempoPercent);
     return 30;
+  };
+
+  ScorePlayer.prototype._timingQpm = function () {
+    const qpm = this.effectiveBpm();
+    if (!this.midiSong || !this.visualObj || !this.visualObj.getTotalTime) return qpm;
+    const abcSeconds = this.visualObj.getTotalTime();
+    if (!abcSeconds || !this.midiSong.duration) return qpm;
+    return qpm * (abcSeconds / this.midiSong.duration);
   };
 
   ScorePlayer.prototype.load = function (abc, opts) {
@@ -176,6 +186,7 @@
     else this.alreadyWritten = /%%clarinet written/.test(this.abc);
     if (opts.tempoPercent) this.tempoPercent = opts.tempoPercent;
     if (typeof opts.loop === "boolean") this.loop = opts.loop;
+    this.midiUrl = opts.midiUrl || "";
     if (opts.theme) this.setTheme(opts.theme);
     if (typeof opts.fullscreen === "boolean") {
       this.fullscreen = !!opts.fullscreen;
@@ -183,8 +194,60 @@
     }
     this.render();
     this.position = 0;
+    this._loadMidi();
     this._emitPosition();
     this.setStatus("Ready");
+  };
+
+  ScorePlayer.prototype._asset = function (path) {
+    if (!path) return "";
+    if (/^https?:/.test(path)) return path;
+    const base = root.ABC_ASSET_BASE || "..";
+    return base.replace(/\/$/, "") + "/" + String(path).replace(/^\//, "");
+  };
+
+  ScorePlayer.prototype._melodyFromAbc = function () {
+    const notes = [];
+    if (!root.ABCJS || !root.ABCJS.synth || !root.ABCJS.synth.sequence || !this.visualObj) return notes;
+    const tracks = root.ABCJS.synth.sequence(this.visualObj) || [];
+    const qpm = this.baseBpm || 100;
+    tracks.forEach(function (track) {
+      (track || []).forEach(function (ev) {
+        if (!ev || ev.el_type !== "note" || ev.rest || !ev.pitches || !ev.pitches.length) return;
+        const time = (Number(ev.timing) || 0) * 4 * (60 / qpm);
+        const duration = Math.max(0.08, (Number(ev.duration) || 0.25) * 4 * (60 / qpm) * 0.92);
+        ev.pitches.forEach(function (pitch) {
+          const midi = this._midiFromAbcName(pitch.name);
+          if (midi == null) return;
+          notes.push({ time: time, duration: duration, note: midi - this._midiTranspose() });
+        }, this);
+      }, this);
+    }, this);
+    return notes;
+  };
+
+  ScorePlayer.prototype._loadMidi = function () {
+    const self = this;
+    if (!root.KaraokeMidi) return;
+    if (!this.midiPlayer) {
+      const fonts = new root.KaraokeMidi.SoundFonts(this._asset("soundfonts"));
+      this.midiPlayer = new root.KaraokeMidi.Player(fonts);
+    }
+    this.midiSong = null;
+    const loaded = this.midiUrl
+      ? this.midiPlayer.loadUrl(this._asset(this.midiUrl))
+      : Promise.resolve(this.midiPlayer.loadSong(root.KaraokeMidi.fromMelody(this._melodyFromAbc())));
+    this._midiPromise = loaded.then(function (song) {
+      self.midiSong = song;
+      self.duration = self._estimateDuration();
+      self._emitPosition();
+      return song;
+    }).catch(function () {
+      const song = self.midiPlayer.loadSong(root.KaraokeMidi.fromMelody(self._melodyFromAbc()));
+      self.midiSong = song;
+      self.duration = self._estimateDuration();
+      return song;
+    });
   };
 
   ScorePlayer.prototype.setLyricLang = function (lang) {
@@ -228,7 +291,15 @@
     if (this.playing) {
       this._startedAt = performance.now() - this.position * 1000;
       this._startTiming();
-      if (this._fallback) this._startFallbackAudio();
+      if (this.midiPlayer && this.midiSong) {
+        this.midiPlayer.play(this.audioContext, {
+          position: this.position,
+          rate: this.tempoPercent / 100,
+          transpose: this._midiTranspose(),
+        });
+      } else if (this._fallback) {
+        this._startFallbackAudio();
+      }
     }
     this.onEvent({ type: "TEMPO", tempoPercent: this.tempoPercent, bpm: this.effectiveBpm() });
   };
@@ -295,29 +366,21 @@
     const self = this;
     this._fallback = false;
     this._stopFallbackAudio();
-    if (!root.ABCJS || !root.ABCJS.synth || !root.ABCJS.synth.supportsAudio()) {
-      this.setStatus("Using simple backing tone");
-      return this._prepareFallback();
-    }
+    if (this.midiPlayer) this.midiPlayer.stop();
     this.ensureAudio();
-    this.synth = new root.ABCJS.synth.CreateSynth();
-    const ready = this.synth
-      .init({
-        audioContext: this.audioContext,
-        visualObj: this.visualObj,
-        options: {
-          soundFontUrl: SOUND_FONT,
-          midiTranspose: this._midiTranspose(),
-          chordsOff: false,
-        },
-      })
-      .then(function () {
-        return self.synth.prime();
+    if (this.midiPlayer && this.midiSong) {
+      return this.midiPlayer.soundFonts.ensure().then(function () {
+        return self.midiPlayer.play(self.audioContext, {
+          position: self.position,
+          rate: self.tempoPercent / 100,
+          transpose: self._midiTranspose(),
+        });
+      }).catch(function () {
+        self.setStatus("Using simple backing tone");
+        return self._prepareFallback();
       });
-    return this._withTimeout(ready, 4500).catch(function () {
-      self.setStatus("Using simple backing tone");
-      return self._prepareFallback();
-    });
+    }
+    return this._prepareFallback();
   };
 
   ScorePlayer.prototype._prepareFallback = function () {
@@ -388,16 +451,11 @@
     if (!this.visualObj) return Promise.resolve();
     this.ensureAudio();
     const startPlayback = function () {
-      return self._prepareSynth().then(function () {
-        if (self._fallback) {
-          self._startFallbackAudio();
-        } else if (self.synth && self.synth.start) {
-          try {
-            if (self.synth.setWarp) self.synth.setWarp(self.tempoPercent / 100);
-            if (self.position > 0 && self.synth.seek) self.synth.seek(self.position / self.duration);
-            self.synth.start();
-          } catch (e) {}
-        }
+      const ready = self._midiPromise || Promise.resolve();
+      return ready.then(function () {
+        return self._prepareSynth();
+      }).then(function () {
+        if (self._fallback) self._startFallbackAudio();
         self.playing = true;
         self._startedAt = performance.now() - self.position * 1000;
         self._tick();
@@ -419,7 +477,7 @@
       try { this.timing.stop(); } catch (e) {}
     }
     this.timing = new root.ABCJS.TimingCallbacks(this.visualObj, {
-      qpm: this.effectiveBpm(),
+      qpm: this._timingQpm(),
       eventCallback: function (ev) {
         if (!ev) {
           self._onEnded();
@@ -510,9 +568,7 @@
   ScorePlayer.prototype.pause = function () {
     this.playing = false;
     cancelAnimationFrame(this.raf);
-    if (this.synth && this.synth.pause) {
-      try { this.synth.pause(); } catch (e) {}
-    }
+    if (this.midiPlayer) this.midiPlayer.stop();
     this._stopFallbackAudio();
     if (this.timing) {
       try { this.timing.pause(); } catch (e) {}
@@ -524,9 +580,7 @@
   ScorePlayer.prototype.stop = function (silent) {
     this.playing = false;
     cancelAnimationFrame(this.raf);
-    if (this.synth && this.synth.stop) {
-      try { this.synth.stop(); } catch (e) {}
-    }
+    if (this.midiPlayer) this.midiPlayer.stop();
     this._stopFallbackAudio();
     if (this.timing) {
       try { this.timing.stop(); } catch (e) {}
@@ -548,6 +602,13 @@
       try { this.synth.seek(this.duration ? this.position / this.duration : 0); } catch (e) {}
     }
     this._emitPosition();
+    if (this.playing && this.midiPlayer && this.midiSong) {
+      this.midiPlayer.play(this.audioContext, {
+        position: this.position,
+        rate: this.tempoPercent / 100,
+        transpose: this._midiTranspose(),
+      });
+    }
   };
 
   ScorePlayer.prototype.seekFraction = function (fraction) {

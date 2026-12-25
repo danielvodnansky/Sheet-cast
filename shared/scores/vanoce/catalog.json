@@ -21,7 +21,8 @@
           ],
           "soundingKey": "C",
           "bpm": 80,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "silent-night.mid"
         },
         {
           "id": "ticha-noc",
@@ -40,7 +41,8 @@
           ],
           "soundingKey": "C",
           "bpm": 80,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "ticha-noc.mid"
         },
         {
           "id": "jingle-bells",
@@ -57,7 +59,8 @@
           ],
           "soundingKey": "G",
           "bpm": 120,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "jingle-bells.mid"
         },
         {
           "id": "deck-the-halls",
@@ -72,7 +75,8 @@
           ],
           "soundingKey": "F",
           "bpm": 112,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "deck-the-halls.mid"
         },
         {
           "id": "we-wish-you",
@@ -87,7 +91,8 @@
           ],
           "soundingKey": "G",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "we-wish-you.mid"
         },
         {
           "id": "adeste-fideles",
@@ -106,7 +111,8 @@
           ],
           "soundingKey": "G",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "adeste-fideles.mid"
         },
         {
           "id": "joy-to-the-world",
@@ -121,7 +127,8 @@
           ],
           "soundingKey": "D",
           "bpm": 96,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "joy-to-the-world.mid"
         },
         {
           "id": "hark-the-herald",
@@ -136,7 +143,8 @@
           ],
           "soundingKey": "F",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "hark-the-herald.mid"
         },
         {
           "id": "o-little-town",
@@ -151,7 +159,8 @@
           ],
           "soundingKey": "F",
           "bpm": 92,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "o-little-town.mid"
         },
         {
           "id": "the-first-noel",
@@ -166,7 +175,8 @@
           ],
           "soundingKey": "D",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "the-first-noel.mid"
         },
         {
           "id": "away-in-a-manger",
@@ -181,7 +191,8 @@
           ],
           "soundingKey": "F",
           "bpm": 96,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "away-in-a-manger.mid"
         },
         {
           "id": "angels-we-have-heard",
@@ -198,7 +209,8 @@
           ],
           "soundingKey": "F",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "angels-we-have-heard.mid"
         },
         {
           "id": "what-child-is-this",
@@ -213,7 +225,8 @@
           ],
           "soundingKey": "Emin",
           "bpm": 92,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "what-child-is-this.mid"
         },
         {
           "id": "god-rest-ye",
@@ -228,7 +241,8 @@
           ],
           "soundingKey": "Emin",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "god-rest-ye.mid"
         },
         {
           "id": "it-came-upon",
@@ -243,7 +257,8 @@
           ],
           "soundingKey": "G",
           "bpm": 96,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "it-came-upon.mid"
         },
         {
           "id": "we-three-kings",
@@ -258,7 +273,8 @@
           ],
           "soundingKey": "Emin",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "we-three-kings.mid"
         },
         {
           "id": "o-christmas-tree",
@@ -277,7 +293,8 @@
           ],
           "soundingKey": "F",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "o-christmas-tree.mid"
         },
         {
           "id": "twelve-days",
@@ -292,7 +309,8 @@
           ],
           "soundingKey": "F",
           "bpm": 112,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "twelve-days.mid"
         },
         {
           "id": "good-king-wenceslas",
@@ -309,7 +327,8 @@
           ],
           "soundingKey": "G",
           "bpm": 104,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "good-king-wenceslas.mid"
         },
         {
           "id": "o-holy-night",
@@ -326,7 +345,8 @@
           ],
           "soundingKey": "C",
           "bpm": 72,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "o-holy-night.mid"
         },
         {
           "id": "holly-and-ivy",
@@ -341,7 +361,8 @@
           ],
           "soundingKey": "G",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "holly-and-ivy.mid"
         },
         {
           "id": "ding-dong-merrily",
@@ -356,7 +377,8 @@
           ],
           "soundingKey": "G",
           "bpm": 116,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "ding-dong-merrily.mid"
         },
         {
           "id": "once-in-royal",
@@ -371,7 +393,8 @@
           ],
           "soundingKey": "F",
           "bpm": 92,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "once-in-royal.mid"
         },
         {
           "id": "go-tell-it",
@@ -386,7 +409,8 @@
           ],
           "soundingKey": "G",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "go-tell-it.mid"
         },
         {
           "id": "up-on-the-housetop",
@@ -401,7 +425,8 @@
           ],
           "soundingKey": "G",
           "bpm": 116,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "up-on-the-housetop.mid"
         },
         {
           "id": "narodil-se-kristus-pan",
@@ -416,7 +441,8 @@
           ],
           "soundingKey": "G",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "narodil-se-kristus-pan.mid"
         },
         {
           "id": "nesem-vam-noviny",
@@ -431,7 +457,8 @@
           ],
           "soundingKey": "G",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "nesem-vam-noviny.mid"
         },
         {
           "id": "pujdem-spolu-do-betlema",
@@ -446,7 +473,8 @@
           ],
           "soundingKey": "F",
           "bpm": 112,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "pujdem-spolu-do-betlema.mid"
         },
         {
           "id": "stedry-vecer-nastal",
@@ -461,7 +489,8 @@
           ],
           "soundingKey": "G",
           "bpm": 96,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "stedry-vecer-nastal.mid"
         },
         {
           "id": "vesele-vanocni-hody",
@@ -476,7 +505,8 @@
           ],
           "soundingKey": "C",
           "bpm": 112,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "vesele-vanocni-hody.mid"
         },
         {
           "id": "jak-jsi-krasne-nevinatko",
@@ -491,7 +521,8 @@
           ],
           "soundingKey": "F",
           "bpm": 88,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "jak-jsi-krasne-nevinatko.mid"
         },
         {
           "id": "chtic-aby-spal",
@@ -506,7 +537,8 @@
           ],
           "soundingKey": "G",
           "bpm": 80,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "chtic-aby-spal.mid"
         },
         {
           "id": "slyste-slyste-pastuskove",
@@ -521,7 +553,8 @@
           ],
           "soundingKey": "D",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "slyste-slyste-pastuskove.mid"
         },
         {
           "id": "dej-buh-stesti",
@@ -536,7 +569,8 @@
           ],
           "soundingKey": "G",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "dej-buh-stesti.mid"
         },
         {
           "id": "pasli-ovce-valasi",
@@ -551,7 +585,8 @@
           ],
           "soundingKey": "G",
           "bpm": 116,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "pasli-ovce-valasi.mid"
         },
         {
           "id": "purpura",
@@ -570,7 +605,8 @@
           ],
           "soundingKey": "G",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "purpura.mid"
         },
         {
           "id": "den-preslavny",
@@ -585,7 +621,8 @@
           ],
           "soundingKey": "F",
           "bpm": 96,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "den-preslavny.mid"
         },
         {
           "id": "co-to-znamena",
@@ -600,7 +637,8 @@
           ],
           "soundingKey": "C",
           "bpm": 108,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "co-to-znamena.mid"
         },
         {
           "id": "byla-cesta",
@@ -615,7 +653,8 @@
           ],
           "soundingKey": "G",
           "bpm": 112,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "byla-cesta.mid"
         },
         {
           "id": "sem-sem-pastyrove",
@@ -630,7 +669,8 @@
           ],
           "soundingKey": "F",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "sem-sem-pastyrove.mid"
         },
         {
           "id": "vzhuru-bratri-mili",
@@ -645,7 +685,8 @@
           ],
           "soundingKey": "D",
           "bpm": 112,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "vzhuru-bratri-mili.mid"
         },
         {
           "id": "zvestujem-vam-radost",
@@ -660,7 +701,8 @@
           ],
           "soundingKey": "G",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "zvestujem-vam-radost.mid"
         },
         {
           "id": "my-tri-kralove",
@@ -675,7 +717,8 @@
           ],
           "soundingKey": "Emin",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "my-tri-kralove.mid"
         },
         {
           "id": "pochvalen-bud",
@@ -690,7 +733,8 @@
           ],
           "soundingKey": "G",
           "bpm": 96,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "pochvalen-bud.mid"
         },
         {
           "id": "v-jeslich-dite-spinka",
@@ -705,7 +749,8 @@
           ],
           "soundingKey": "F",
           "bpm": 84,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "v-jeslich-dite-spinka.mid"
         },
         {
           "id": "ja-bych-rad-k-betlemu",
@@ -720,7 +765,8 @@
           ],
           "soundingKey": "C",
           "bpm": 112,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "ja-bych-rad-k-betlemu.mid"
         },
         {
           "id": "hajej-nynej",
@@ -735,7 +781,8 @@
           ],
           "soundingKey": "F",
           "bpm": 76,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "hajej-nynej.mid"
         },
         {
           "id": "stesti-zdravi",
@@ -750,7 +797,8 @@
           ],
           "soundingKey": "G",
           "bpm": 100,
-          "list": "vanoce"
+          "list": "vanoce",
+          "midi": "stesti-zdravi.mid"
         }
       ]
     }

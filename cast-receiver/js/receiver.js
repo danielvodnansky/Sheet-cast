@@ -46,6 +46,7 @@
         tempoPercent: data.tempoPercent || 100,
         loop: !!data.loop,
         theme: data.theme || "dark",
+        midiUrl: data.midiUrl || "",
       });
     } else if (cmd === "PLAY") {
       player.play();

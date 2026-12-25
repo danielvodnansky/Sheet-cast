@@ -1,15 +1,14 @@
 package com.abccast.score.ui.player
 
 import android.app.Activity
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Fullscreen
@@ -42,7 +41,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.abccast.score.R
-import com.abccast.score.domain.model.AudioOutput
 import com.abccast.score.webview.ScorePreviewWebView
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -78,6 +76,7 @@ fun PlayerScreen(
 
     DisposableEffect(Unit) {
         onDispose {
+            viewModel.leave()
             val window = (context as? Activity)?.window ?: return@onDispose
             WindowCompat.setDecorFitsSystemWindows(window, true)
             WindowInsetsControllerCompat(window, view).show(WindowInsetsCompat.Type.systemBars())
@@ -90,7 +89,10 @@ fun PlayerScreen(
                 TopAppBar(
                     title = { Text(state.score?.title ?: stringResource(R.string.app_name)) },
                     navigationIcon = {
-                        IconButton(onClick = onBack) {
+                        IconButton(onClick = {
+                            viewModel.leave()
+                            onBack()
+                        }) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                         }
                     },
@@ -126,47 +128,18 @@ fun PlayerScreen(
                     if (!fullscreen) {
                         SeekBar(state.playback.positionSec, state.playback.durationSec, viewModel::seekFraction)
                     }
-                    TempoControls(state.playback.tempoPercent, state.playback.bpm, viewModel::setTempoPercent)
-                    TransposeControls(state.playback.transpose, viewModel::setTranspose)
-                }
-            }
-        },
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-        ) {
-            AndroidView(
-                factory = { preview },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            )
-            if (!fullscreen) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 168.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        "${stringResource(R.string.sounding_key)}: ${state.playback.soundingKey}   " +
-                            "${stringResource(R.string.written_key)}: ${state.playback.writtenKey}",
-                    )
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.clarinet))
-                        Switch(checked = state.playback.clarinet, onCheckedChange = viewModel::setClarinet)
-                    }
-                    if ((state.score?.lyricLangs?.size ?: 0) > 1) {
-                        Text(stringResource(R.string.lyrics))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (!fullscreen) {
+                        TempoControls(state.playback.tempoPercent, state.playback.bpm, viewModel::setTempoPercent)
+                        TransposeControls(state.playback.transpose, viewModel::setTranspose)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                        ) {
+                            Text(stringResource(R.string.clarinet))
+                            Switch(checked = state.playback.clarinet, onCheckedChange = viewModel::setClarinet)
                             state.score?.lyricLangs.orEmpty().forEach { lang ->
                                 FilterChip(
                                     selected = state.playback.lyricLang == lang,
@@ -176,21 +149,15 @@ fun PlayerScreen(
                             }
                         }
                     }
-                    Text(stringResource(R.string.audio_output))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(
-                            selected = state.audioOutput == AudioOutput.PHONE,
-                            onClick = { viewModel.setAudioOutput(AudioOutput.PHONE) },
-                            label = { Text(stringResource(R.string.audio_phone)) },
-                        )
-                        FilterChip(
-                            selected = state.audioOutput == AudioOutput.TV,
-                            onClick = { viewModel.setAudioOutput(AudioOutput.TV) },
-                            label = { Text(stringResource(R.string.audio_tv)) },
-                        )
-                    }
                 }
             }
-        }
+        },
+    ) { padding ->
+        AndroidView(
+            factory = { preview },
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+        )
     }
 }

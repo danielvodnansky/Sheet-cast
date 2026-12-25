@@ -12,6 +12,7 @@ data class Score(
     val alreadyWrittenForClarinet: Boolean = false,
     val soundingKey: String = "",
     val bpm: Int = 100,
+    val midiFile: String = "",
 )
 
 enum class ScoreSource { BUNDLED, SAMPLE, IMPORTED, PASTED }

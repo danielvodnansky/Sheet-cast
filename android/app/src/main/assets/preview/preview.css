@@ -5,7 +5,7 @@ body.theme-paper { background: #f6f0e4; color: #1b1b1b; }
 #karaoke .syl { opacity: 0.45; margin-right: 0.3em; }
 #karaoke .syl.sung { opacity: 0.75; }
 #karaoke .syl.current { opacity: 1; font-weight: 700; text-decoration: underline; }
-#paper { flex: 1 1 auto; min-height: 0; overflow: auto !important; height: auto !important; padding: 0 8px 24px; }
+#paper { flex: 1 1 auto; min-height: 180px; overflow: auto !important; height: auto !important; padding: 0 8px 24px; }
 #paper .score-inner { width: 100%; overflow: visible !important; height: auto !important; }
 #paper svg { width: 100%; height: auto; }
 .abcjs-note_selected,

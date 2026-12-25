@@ -20,4 +20,5 @@ data class CatalogSong(
     val soundingKey: String,
     val bpm: Int,
     val list: String,
+    val midi: String = "",
 )

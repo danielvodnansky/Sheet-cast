@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
+import android.view.ViewGroup
 import android.webkit.WebView
 import androidx.webkit.WebViewAssetLoader
 import org.json.JSONObject
@@ -26,6 +27,10 @@ class ScorePreviewWebView(context: Context) : WebView(context) {
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context))
             .build()
         webViewClient = AssetWebViewClient(assetLoader)
+        layoutParams = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT,
+        )
         addJavascriptInterface(
             PreviewJsBridge { event ->
                 if (event.optString("type") == "READY") {
